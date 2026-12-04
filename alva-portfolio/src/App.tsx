@@ -293,11 +293,9 @@ function About({ dark }: { dark: boolean }) {
         </Reveal>
         <Reveal delay={120}>
           <h3 className="kicker kicker-skills">{voice(dark, copy.skillsTitle.light, copy.skillsTitle.dark)}</h3>
-          <div className="chip-row">
-            {skills.map((skill) => (
-              <span key={skill.name} className={`skill-chip skill-chip-${skill.cat}`}>{skill.name}</span>
-            ))}
-          </div>
+          <p className="skill-list">
+            {skills.map((skill) => skill.name).join(" · ")}
+          </p>
         </Reveal>
       </div>
     </section>
@@ -442,13 +440,19 @@ function FeaturedProject({ project }: { project: Project }) {
         <h3 className="project-featured-title">{project.name}</h3>
         <p className="project-featured-outcome">{project.outcome}</p>
         <p className="project-featured-desc">{project.description}</p>
-        <p className="project-featured-stack-label">Stack</p>
-        <div className="stack-row">
-          {project.stack.map((item) => (
-            <span key={item} className="stack-chip">{item}</span>
-          ))}
+        <p className="project-featured-stack">{project.stack.join(" / ")}</p>
+        <div className="project-featured-actions">
+          {project.github && (
+            <ExtLink href={project.github} className="btn btn-fill" label="GitHub" kind="github">
+              View on GitHub
+            </ExtLink>
+          )}
+          {project.live && (
+            <ExtLink href={project.live} className="project-link" label="Live site" kind="live">
+              Live ↗
+            </ExtLink>
+          )}
         </div>
-        <ProjectLinks project={project} />
       </Reveal>
     </article>
   )
