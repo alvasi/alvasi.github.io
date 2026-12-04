@@ -346,32 +346,92 @@ function ProjectMedia({ project, size = "tile" }: { project: Project; size?: "fe
     >
       {kind === "ide" && (
         <div className="media-ide" aria-hidden="true">
-          <div className="media-ide-side">
-            <span /><span /><span />
+          <div className="media-ide-chrome">
+            <span className="media-dot" />
+            <span className="media-dot" />
+            <span className="media-dot" />
+            <span className="media-ide-chrome-title">Solidity IDE</span>
           </div>
-          <div className="media-ide-main">
-            <div className="media-ide-lines">
-              <span /><span /><span /><span /><span />
+          <div className="media-ide-body">
+            <aside className="media-ide-rail" />
+            <aside className="media-ide-files">
+              <p className="media-ide-files-label">Explorer</p>
+              <ul>
+                <li className="is-folder">contracts</li>
+                <li className="is-file is-active">TokenVault.sol</li>
+                <li className="is-file">VaultFactory.sol</li>
+                <li className="is-folder">tests</li>
+                <li className="is-file">vault.spec.ts</li>
+              </ul>
+            </aside>
+            <div className="media-ide-editor">
+              <div className="media-ide-tabs">
+                <span className="is-active">TokenVault.sol</span>
+                <span>VaultFactory.sol</span>
+              </div>
+              <pre className="media-ide-code">
+                <code>
+                  <span className="tok-kw">pragma</span> <span className="tok-type">solidity</span> <span className="tok-num">^0.8.20</span>;{"\n"}
+                  <span className="tok-kw">import</span> <span className="tok-str">&quot;./Ownable.sol&quot;</span>;{"\n\n"}
+                  <span className="tok-kw">contract</span> <span className="tok-type">TokenVault</span> {"{"}{"\n"}
+                  {"  "}<span className="tok-kw">function</span> <span className="tok-fn">deposit</span>() <span className="tok-kw">external</span> <span className="tok-kw">payable</span> {"{"}{"\n"}
+                  {"    "}balances[msg.sender] += msg.value;{"\n"}
+                  {"  }"}{"\n"}
+                  {"}"}
+                </code>
+              </pre>
             </div>
-            <div className="media-ide-score">
-              <strong>87</strong>
-              <span>Security</span>
-            </div>
+            <aside className="media-ide-security">
+              <div className="media-ide-gauge">
+                <strong>84</strong>
+                <span>/100</span>
+              </div>
+              <p className="media-ide-gauge-label">Security · Good</p>
+              <ul className="media-ide-risks">
+                <li><span>Access Control</span><em>92</em></li>
+                <li><span>Input Validation</span><em>78</em></li>
+                <li><span>Reentrancy</span><em>81</em></li>
+              </ul>
+              <p className="media-ide-findings">0 critical · 2 medium · 5 low</p>
+            </aside>
           </div>
         </div>
       )}
       {kind === "menubar" && (
         <div className="media-menubar" aria-hidden="true">
-          <div className="media-menubar-bar" />
-          <div className="media-menubar-panel">
+          <div className="media-menubar-os">
             <span /><span /><span />
+          </div>
+          <div className="media-menubar-panel">
+            <header className="media-menubar-head">
+              <strong>Task Coach</strong>
+              <span>3 quizzes</span>
+            </header>
+            <p className="media-menubar-q">Binary Search Trees — time complexity of search?</p>
+            <ul className="media-menubar-choices">
+              <li>A · O(n)</li>
+              <li className="is-selected">B · O(log n)</li>
+              <li>C · O(1)</li>
+            </ul>
+            <div className="media-menubar-actions">
+              <span>Explain</span>
+              <span className="is-primary">Submit</span>
+            </div>
           </div>
         </div>
       )}
       {kind === "phone" && (
         <div className="media-phone" aria-hidden="true">
           <div className="media-phone-screen">
-            <span /><span /><span />
+            <p className="media-phone-kicker">Friday · May 16</p>
+            <h4 className="media-phone-title">Your digest</h4>
+            <p className="media-phone-lede">Three things to notice today.</p>
+            <ul className="media-phone-list">
+              <li>Built a solid prototype</li>
+              <li>Caught a tricky edge case</li>
+              <li>Read a chapter on spacing</li>
+            </ul>
+            <div className="media-phone-ai">AI reflection ready</div>
           </div>
         </div>
       )}
@@ -395,6 +455,7 @@ function FeaturedProject({ project }: { project: Project }) {
         <h3 className="project-featured-title">{project.name}</h3>
         <p className="project-featured-outcome">{project.outcome}</p>
         <p className="project-featured-desc">{project.description}</p>
+        <p className="project-featured-stack-label">Stack</p>
         <div className="stack-row">
           {project.stack.map((item) => (
             <span key={item} className="stack-chip">{item}</span>
@@ -409,16 +470,19 @@ function FeaturedProject({ project }: { project: Project }) {
 function ProjectTile({ project, accent }: { project: Project; accent: string }) {
   return (
     <article className="project-tile" style={{ ["--card-accent" as string]: accent }}>
-      <ProjectMedia project={project} size="tile" />
       <div className="project-tile-body">
         <div className="project-card-head">
           <h3 className="project-card-title">{project.name}</h3>
-          <span className="project-kind">{project.kind}</span>
+          {project.outcome.toLowerCase().includes("progress") ? (
+            <span className="project-status">{project.outcome}</span>
+          ) : (
+            <span className="project-kind">{project.kind}</span>
+          )}
         </div>
         <p className="project-tile-hook">{project.hook}</p>
-        <p className="project-tile-outcome">{project.outcome}</p>
         <ProjectLinks project={project} />
       </div>
+      <ProjectMedia project={project} size="tile" />
     </article>
   )
 }
@@ -430,13 +494,19 @@ function Projects({ dark }: { dark: boolean }) {
 
   return (
     <section id="projects" className="site-section section-rule">
-      <div className="site-wrap">
+      <div className="site-wrap site-wrap-work">
         <Reveal>
           <h2 className="section-title">{voice(dark, copy.projectsTitle.light, copy.projectsTitle.dark)}</h2>
           <p className="section-intro">{voice(dark, copy.projectsIntro.light, copy.projectsIntro.dark)}</p>
         </Reveal>
 
         {featured && <FeaturedProject project={featured} />}
+
+        <Reveal className="project-support-head">
+          <p className="kicker">{copy.projectsSupportKicker}</p>
+          <h3 className="project-support-title">{copy.projectsSupportTitle}</h3>
+          <p className="project-support-intro">{copy.projectsSupportIntro}</p>
+        </Reveal>
 
         <div className="project-tile-grid reveal-stagger">
           {tiles.map((project, i) => (
@@ -448,7 +518,7 @@ function Projects({ dark }: { dark: boolean }) {
 
         {archive.length > 0 && (
           <Reveal className="project-archive">
-            <h3 className="kicker project-archive-label">{copy.projectsMore}</h3>
+            <h3 className="kicker project-archive-label">{copy.projectsArchive}</h3>
             <ul className="project-archive-list">
               {archive.map((project) => (
                 <li key={project.slug} className="project-archive-item">

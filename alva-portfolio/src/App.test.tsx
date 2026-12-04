@@ -73,6 +73,7 @@ describe("App", () => {
     render(<App />)
     expect(screen.getByRole("heading", { name: "A Smarter Smart Contract IDE" })).toBeInTheDocument()
     expect(screen.getByText(/\+67% security/i)).toBeInTheDocument()
+    expect(screen.getByRole("heading", { name: "Supporting Projects" })).toBeInTheDocument()
     expect(screen.getByRole("heading", { name: "Task Coach" })).toBeInTheDocument()
     expect(screen.getByRole("heading", { name: "Morrow" })).toBeInTheDocument()
     expect(screen.getByText("MoodSwings")).toBeInTheDocument()

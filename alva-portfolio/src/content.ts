@@ -43,6 +43,10 @@ export const copy = {
     dark: "A few things I’ve shipped — some are still iterating.",
   },
   projectsFeaturedEyebrow: "Featured · Solo · MSc",
+  projectsSupportKicker: "Work",
+  projectsSupportTitle: "Supporting Projects",
+  projectsSupportIntro: "Other work that supports the same design and engineering practice.",
+  projectsArchive: "Archive",
   projectsMore: "More",
   resumeTitle: { light: "Resume", dark: "Experience" },
   resumeIntro: {
@@ -87,10 +91,10 @@ export const projects: Project[] = [
     placement: "featured",
     priority: 1,
     description:
-      "A security-focused Remix plugin that reviews AI-generated contracts before you ship. Built as my MSc individual project (79%).",
+      "Remix-style smart-contract IDE with integrated security analysis — static checks, risk scoring, and inline guidance for real workflows. MSc individual project (79%).",
     hook: "Security-focused Remix plugin for AI-generated contracts.",
-    outcome: "+67% security vs baseline co-pilot · under USD 0.003 per run",
-    stack: ["TypeScript", "React", "Smart Contracts"],
+    outcome: "+67% security vs baseline · under $0.003/run",
+    stack: ["TypeScript", "React", "Solidity"],
     github: "https://github.com/alvasi/remix-contract-generator",
     live: null,
     media: {
@@ -107,7 +111,7 @@ export const projects: Project[] = [
     priority: 2,
     description:
       "A macOS menu-bar app that quizzes you on your AI-assisted coding sessions and teaches fact-checked software engineering practice from a sourced playbook.",
-    hook: "Menu-bar quizzes from your AI coding sessions.",
+    hook: "AI-powered coding quizzes from your menu bar.",
     outcome: "macOS · SwiftUI · Solo",
     stack: ["Swift", "SwiftUI", "macOS"],
     github: "https://github.com/alvasi/task-coach",
@@ -126,7 +130,7 @@ export const projects: Project[] = [
     priority: 3,
     description:
       "In progress. An iOS app that serves three curated digest articles each day, then uses AI conversations to prompt reflection and divert users away from endless scrolling.",
-    hook: "In progress · three curated digests + AI reflection.",
+    hook: "A daily digest to slow down and reflect.",
     outcome: "In progress",
     stack: ["Swift", "SwiftUI", "Python", "FastAPI"],
     github: null,
