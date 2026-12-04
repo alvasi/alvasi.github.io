@@ -232,7 +232,7 @@ button {
   --chip-4: color-mix(in srgb, var(--p-4) 18%, transparent);
   --chip-border: color-mix(in srgb, var(--p-ink) 10%, transparent);
 
-  --nav-bg: color-mix(in srgb, var(--p-canvas) 72%, transparent);
+  --nav-bg: color-mix(in srgb, var(--p-canvas) 90%, transparent);
   --control-hover: color-mix(in srgb, var(--p-primary) 12%, transparent);
   --timeline: color-mix(in srgb, var(--p-primary) 35%, transparent);
   --scribble-opacity: 0.4;
@@ -396,10 +396,23 @@ button {
   box-shadow: 0 10px 30px color-mix(in srgb, var(--p-ink) 5%, transparent);
 }
 
+/* Night: float brand + links on the sky — no frosted bar */
 [data-dark="true"] .site-nav {
-  background-color: color-mix(in srgb, var(--p-canvas) 55%, transparent);
-  backdrop-filter: blur(10px);
-  border-bottom-color: color-mix(in srgb, var(--p-primary) 18%, transparent);
+  background-color: transparent;
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+}
+
+[data-dark="true"] .site-nav.is-scrolled {
+  background-color: color-mix(in srgb, var(--p-canvas) 72%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: none;
+  border-bottom-color: color-mix(in srgb, var(--p-ink) 6%, transparent);
+}
+
+[data-dark="true"] .site-nav.is-open {
+  background-color: color-mix(in srgb, var(--p-canvas) 88%, transparent);
+  backdrop-filter: blur(14px);
 }
 
 .site-wrap {
