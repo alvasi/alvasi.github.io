@@ -37,11 +37,13 @@ export const copy = {
     dark: "Outside work: nails, sushi, pilates, concerts, and games.",
   },
   skillsTitle: { light: "Skills & Tools", dark: "What I Use" },
-  projectsTitle: { light: "Selected Projects", dark: "What I’ve Been Building" },
+  projectsTitle: { light: "Selected Work", dark: "Selected Work" },
   projectsIntro: {
     light: "A few things I’ve made — including ones that are still in progress.",
     dark: "A few things I’ve shipped — some are still iterating.",
   },
+  projectsFeaturedEyebrow: "Featured · Solo · MSc",
+  projectsMore: "More",
   resumeTitle: { light: "Resume", dark: "Experience" },
   resumeIntro: {
     light: "Messaging SaaS, computer vision, and a bioinformatics lab.",
@@ -59,62 +61,126 @@ export const copy = {
 } as const
 
 export type ProjectKind = "Solo" | "Group"
+export type MediaKind = "ide" | "menubar" | "phone" | "web"
+export type ProjectPlacement = "featured" | "tile" | "archive"
 
 export type Project = {
   name: string
+  slug: string
   kind: ProjectKind
+  placement: ProjectPlacement
+  priority: number
   description: string
+  hook: string
+  outcome: string
   stack: string[]
   github: string | null
   live: string | null
+  media: { kind: MediaKind; src: string | null; alt: string }
 }
 
 export const projects: Project[] = [
   {
-    name: "Task Coach",
-    kind: "Solo",
-    description:
-      "A macOS menu-bar app that quizzes you on your AI-assisted coding sessions and teaches fact-checked software engineering practice from a sourced playbook.",
-    stack: ["Swift", "SwiftUI", "macOS"],
-    github: "https://github.com/alvasi/task-coach",
-    live: null,
-  },
-  {
-    name: "Morrow",
-    kind: "Group",
-    description:
-      "In progress. An iOS app that serves three curated digest articles each day, then uses AI conversations to prompt reflection and divert users away from endless scrolling.",
-    stack: ["Swift", "SwiftUI", "Python", "FastAPI"],
-    github: null,
-    live: "https://morrow-web-sable.vercel.app/",
-  },
-  {
     name: "A Smarter Smart Contract IDE",
+    slug: "remix-ide",
     kind: "Solo",
+    placement: "featured",
+    priority: 1,
     description:
-      "MSc individual project (79%): a security-focused Remix plugin that improved AI-generated smart-contract security by 67% versus the baseline co-pilot, at under USD\u00a00.003 per run.",
+      "A security-focused Remix plugin that reviews AI-generated contracts before you ship. Built as my MSc individual project (79%).",
+    hook: "Security-focused Remix plugin for AI-generated contracts.",
+    outcome: "+67% security vs baseline co-pilot · under USD 0.003 per run",
     stack: ["TypeScript", "React", "Smart Contracts"],
     github: "https://github.com/alvasi/remix-contract-generator",
     live: null,
+    media: {
+      kind: "ide",
+      src: null,
+      alt: "Smart-contract IDE with security analysis panel",
+    },
+  },
+  {
+    name: "Task Coach",
+    slug: "task-coach",
+    kind: "Solo",
+    placement: "tile",
+    priority: 2,
+    description:
+      "A macOS menu-bar app that quizzes you on your AI-assisted coding sessions and teaches fact-checked software engineering practice from a sourced playbook.",
+    hook: "Menu-bar quizzes from your AI coding sessions.",
+    outcome: "macOS · SwiftUI · Solo",
+    stack: ["Swift", "SwiftUI", "macOS"],
+    github: "https://github.com/alvasi/task-coach",
+    live: null,
+    media: {
+      kind: "menubar",
+      src: null,
+      alt: "Task Coach macOS menu-bar quiz window",
+    },
+  },
+  {
+    name: "Morrow",
+    slug: "morrow",
+    kind: "Group",
+    placement: "tile",
+    priority: 3,
+    description:
+      "In progress. An iOS app that serves three curated digest articles each day, then uses AI conversations to prompt reflection and divert users away from endless scrolling.",
+    hook: "In progress · three curated digests + AI reflection.",
+    outcome: "In progress",
+    stack: ["Swift", "SwiftUI", "Python", "FastAPI"],
+    github: null,
+    live: "https://morrow-web-sable.vercel.app/",
+    media: {
+      kind: "phone",
+      src: null,
+      alt: "Morrow iOS daily digest screen",
+    },
   },
   {
     name: "MoodSwings",
+    slug: "moodswings",
     kind: "Group",
+    placement: "archive",
+    priority: 4,
     description:
       "IC Hack 2024 Newcomers Runner-up. Recommends Spotify playlists from facial-expression mood detection and personal music preferences.",
+    hook: "IC Hack 2024 Newcomers Runner-up.",
+    outcome: "IC Hack 2024 Newcomers Runner-up",
     stack: ["Web App", "Spotify API"],
     github: null,
     live: "https://devpost.com/software/moodswings",
+    media: {
+      kind: "web",
+      src: null,
+      alt: "MoodSwings project on Devpost",
+    },
   },
   {
     name: "Task Manager",
+    slug: "task-manager",
     kind: "Solo",
+    placement: "archive",
+    priority: 5,
     description: "A full-stack task management app where users can create, update, and share tasks with others.",
+    hook: "Full-stack tasks with sharing.",
+    outcome: "React · Flask · PostgreSQL",
     stack: ["React", "Flask", "PostgreSQL"],
     github: "https://github.com/alvasi/todolist",
     live: null,
+    media: {
+      kind: "web",
+      src: null,
+      alt: "Task Manager web app",
+    },
   },
 ]
+
+export function projectsByPlacement(placement: ProjectPlacement): Project[] {
+  return projects
+    .filter((project) => project.placement === placement)
+    .sort((a, b) => a.priority - b.priority)
+}
 
 export const skills = [
   { name: "TypeScript", cat: "lang" },

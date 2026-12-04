@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useLayoutEffect, type CSSProperties, type ReactNode } from "react"
+import { useState, useRef, useEffect, type CSSProperties, type ReactNode } from "react"
 import { Aquarius } from "./Aquarius"
 import {
   copy,
@@ -8,14 +8,17 @@ import {
   navItems,
   nightBlobs,
   paletteCycle,
-  projects,
+  projectsByPlacement,
   skills,
   voice,
   type Project,
 } from "./content"
 
 export const THEME_KEY = "alva-theme"
-const CANVAS = { light: "#f7f6f3", night: "#070910" }
+
+function canvasToken() {
+  return getComputedStyle(document.documentElement).getPropertyValue("--p-canvas").trim()
+}
 
 function Reveal({
   children,
@@ -195,7 +198,6 @@ function Nav({
       <nav
         ref={navRef}
         className={`site-nav${scrolled ? " is-scrolled" : ""}${menuOpen ? " is-open" : ""}`}
-        style={{ backgroundColor: dark ? CANVAS.night : CANVAS.light }}
       >
         <div className="site-nav-inner">
           <span className="nav-brand">{voice(dark, copy.brand.light, copy.brand.dark)}</span>
@@ -317,62 +319,114 @@ function About({ dark }: { dark: boolean }) {
   )
 }
 
-function ProjectCard({ project, accent }: { project: Project; accent: string }) {
+function ProjectLinks({ project }: { project: Project }) {
   return (
-    <article className="project-card" style={{ ["--card-accent" as string]: accent }}>
-      <div className="project-card-bar" />
-      <div className="project-card-body">
-        <div className="project-card-head">
-          <h3 className="project-card-title">{project.name}</h3>
-          <span className="project-kind">{project.kind}</span>
+    <div className="project-links">
+      {project.github && (
+        <ExtLink href={project.github} className="project-link" label="GitHub" kind="github">
+          GitHub ↗
+        </ExtLink>
+      )}
+      {project.live && (
+        <ExtLink href={project.live} className="project-link" label="Live site" kind="live">
+          Live ↗
+        </ExtLink>
+      )}
+    </div>
+  )
+}
+
+function ProjectMedia({ project, size = "tile" }: { project: Project; size?: "featured" | "tile" }) {
+  const kind = project.media.kind
+  return (
+    <div
+      className={`project-media project-media-${kind} project-media-${size}`}
+      role="img"
+      aria-label={project.media.alt}
+    >
+      {kind === "ide" && (
+        <div className="media-ide" aria-hidden="true">
+          <div className="media-ide-side">
+            <span /><span /><span />
+          </div>
+          <div className="media-ide-main">
+            <div className="media-ide-lines">
+              <span /><span /><span /><span /><span />
+            </div>
+            <div className="media-ide-score">
+              <strong>87</strong>
+              <span>Security</span>
+            </div>
+          </div>
         </div>
-        <p className="project-card-desc">{project.description}</p>
+      )}
+      {kind === "menubar" && (
+        <div className="media-menubar" aria-hidden="true">
+          <div className="media-menubar-bar" />
+          <div className="media-menubar-panel">
+            <span /><span /><span />
+          </div>
+        </div>
+      )}
+      {kind === "phone" && (
+        <div className="media-phone" aria-hidden="true">
+          <div className="media-phone-screen">
+            <span /><span /><span />
+          </div>
+        </div>
+      )}
+      {kind === "web" && (
+        <div className="media-web" aria-hidden="true">
+          <span /><span /><span />
+        </div>
+      )}
+    </div>
+  )
+}
+
+function FeaturedProject({ project }: { project: Project }) {
+  return (
+    <article className="project-featured">
+      <Reveal className="project-featured-media">
+        <ProjectMedia project={project} size="featured" />
+      </Reveal>
+      <Reveal className="project-featured-copy" delay={80}>
+        <p className="project-featured-eyebrow">{copy.projectsFeaturedEyebrow}</p>
+        <h3 className="project-featured-title">{project.name}</h3>
+        <p className="project-featured-outcome">{project.outcome}</p>
+        <p className="project-featured-desc">{project.description}</p>
         <div className="stack-row">
           {project.stack.map((item) => (
             <span key={item} className="stack-chip">{item}</span>
           ))}
         </div>
-        <div className="project-links">
-          {project.github && (
-            <ExtLink href={project.github} className="project-link" label="GitHub" kind="github">
-              GitHub ↗
-            </ExtLink>
-          )}
-          {project.live && (
-            <ExtLink href={project.live} className="project-link" label="Live site" kind="live">
-              Live ↗
-            </ExtLink>
-          )}
+        <ProjectLinks project={project} />
+      </Reveal>
+    </article>
+  )
+}
+
+function ProjectTile({ project, accent }: { project: Project; accent: string }) {
+  return (
+    <article className="project-tile" style={{ ["--card-accent" as string]: accent }}>
+      <ProjectMedia project={project} size="tile" />
+      <div className="project-tile-body">
+        <div className="project-card-head">
+          <h3 className="project-card-title">{project.name}</h3>
+          <span className="project-kind">{project.kind}</span>
         </div>
+        <p className="project-tile-hook">{project.hook}</p>
+        <p className="project-tile-outcome">{project.outcome}</p>
+        <ProjectLinks project={project} />
       </div>
     </article>
   )
 }
 
 function Projects({ dark }: { dark: boolean }) {
-  const gridRef = useRef<HTMLDivElement>(null)
-
-  useLayoutEffect(() => {
-    const grid = gridRef.current
-    if (!grid) return
-
-    const sync = () => {
-      const cards = [...grid.querySelectorAll<HTMLElement>(".project-card")]
-      if (cards.length === 0) return
-      cards.forEach((card) => {
-        card.style.minHeight = ""
-      })
-      const max = Math.max(...cards.map((card) => card.offsetHeight))
-      cards.forEach((card) => {
-        card.style.minHeight = `${max}px`
-      })
-    }
-
-    sync()
-    window.addEventListener("resize", sync)
-    document.fonts?.ready.then(sync).catch(() => {})
-    return () => window.removeEventListener("resize", sync)
-  }, [])
+  const featured = projectsByPlacement("featured")[0]
+  const tiles = projectsByPlacement("tile")
+  const archive = projectsByPlacement("archive")
 
   return (
     <section id="projects" className="site-section section-rule">
@@ -381,13 +435,47 @@ function Projects({ dark }: { dark: boolean }) {
           <h2 className="section-title">{voice(dark, copy.projectsTitle.light, copy.projectsTitle.dark)}</h2>
           <p className="section-intro">{voice(dark, copy.projectsIntro.light, copy.projectsIntro.dark)}</p>
         </Reveal>
-        <div className="project-grid reveal-stagger" ref={gridRef}>
-          {projects.map((project, i) => (
-            <Reveal key={project.name}>
-              <ProjectCard project={project} accent={paletteCycle[i % paletteCycle.length]} />
+
+        {featured && <FeaturedProject project={featured} />}
+
+        <div className="project-tile-grid reveal-stagger">
+          {tiles.map((project, i) => (
+            <Reveal key={project.slug}>
+              <ProjectTile project={project} accent={paletteCycle[i % paletteCycle.length]} />
             </Reveal>
           ))}
         </div>
+
+        {archive.length > 0 && (
+          <Reveal className="project-archive">
+            <h3 className="kicker project-archive-label">{copy.projectsMore}</h3>
+            <ul className="project-archive-list">
+              {archive.map((project) => (
+                <li key={project.slug} className="project-archive-item">
+                  <span className="project-archive-name">{project.name}</span>
+                  <span className="project-archive-sep" aria-hidden="true">·</span>
+                  <span className="project-archive-outcome">{project.outcome}</span>
+                  {project.github && (
+                    <>
+                      <span className="project-archive-sep" aria-hidden="true">·</span>
+                      <ExtLink href={project.github} className="project-archive-link" label="GitHub">
+                        GitHub ↗
+                      </ExtLink>
+                    </>
+                  )}
+                  {project.live && (
+                    <>
+                      <span className="project-archive-sep" aria-hidden="true">·</span>
+                      <ExtLink href={project.live} className="project-archive-link" label="Live site">
+                        {project.live.includes("devpost") ? "Devpost ↗" : "Live ↗"}
+                      </ExtLink>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        )}
       </div>
     </section>
   )
@@ -489,29 +577,37 @@ function Contact({ dark }: { dark: boolean }) {
 
 export function storedNight() {
   try {
-    return localStorage.getItem(THEME_KEY) === "night"
+    const stored = localStorage.getItem(THEME_KEY)
+    if (stored === null) return true
+    return stored === "night"
   } catch {
-    return false
+    return true
   }
 }
 
 function applyChrome(dark: boolean) {
-  const canvas = dark ? CANVAS.night : CANVAS.light
   const root = document.documentElement
   if (dark) root.setAttribute("data-dark", "true")
   else root.removeAttribute("data-dark")
-  root.style.backgroundColor = canvas
   root.style.colorScheme = dark ? "dark" : "light"
-  document.body.style.backgroundColor = canvas
+  root.style.backgroundColor = ""
+  document.body.style.backgroundColor = ""
   const mount = document.getElementById("root")
-  if (mount) mount.style.backgroundColor = canvas
-  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.remove())
-  const theme = document.createElement("meta")
-  theme.name = "theme-color"
-  theme.content = canvas
-  document.head.appendChild(theme)
+  if (mount) mount.style.backgroundColor = ""
   const colorScheme = document.querySelector('meta[name="color-scheme"]')
   if (colorScheme) colorScheme.setAttribute("content", dark ? "dark" : "light")
+
+  const paintThemeColor = () => {
+    const canvas = canvasToken()
+    if (!canvas) return
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.remove())
+    const theme = document.createElement("meta")
+    theme.name = "theme-color"
+    theme.content = canvas
+    document.head.appendChild(theme)
+  }
+  paintThemeColor()
+  requestAnimationFrame(paintThemeColor)
 }
 
 export default function App() {

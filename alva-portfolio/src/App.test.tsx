@@ -48,25 +48,35 @@ describe("App", () => {
     expect(document.body.style.overflow).toBe("")
   })
 
-  it("treats missing storage as light, not night", () => {
+  it("treats missing storage as night-led default", () => {
     localStorage.removeItem(THEME_KEY)
-    expect(storedNight()).toBe(false)
+    expect(storedNight()).toBe(true)
     localStorage.setItem(THEME_KEY, "light")
     expect(storedNight()).toBe(false)
     localStorage.setItem(THEME_KEY, "night")
     expect(storedNight()).toBe(true)
   })
 
-  it("defaults to light when no theme is stored", async () => {
+  it("defaults to night when no theme is stored", async () => {
     localStorage.removeItem(THEME_KEY)
     render(<App />)
 
-    expect(screen.getByRole("button", { name: "Switch to dark mode" })).toBeInTheDocument()
-    expect(document.querySelector(".site-root")).not.toHaveAttribute("data-dark")
+    expect(screen.getByRole("button", { name: "Switch to light mode" })).toBeInTheDocument()
+    expect(document.querySelector(".site-root")).toHaveAttribute("data-dark", "true")
     await waitFor(() => {
-      expect(document.documentElement).not.toHaveAttribute("data-dark")
-      expect(localStorage.getItem(THEME_KEY)).toBe("light")
+      expect(document.documentElement).toHaveAttribute("data-dark", "true")
+      expect(localStorage.getItem(THEME_KEY)).toBe("night")
     })
+  })
+
+  it("renders featured work, supporting tiles, and archive", () => {
+    render(<App />)
+    expect(screen.getByRole("heading", { name: "A Smarter Smart Contract IDE" })).toBeInTheDocument()
+    expect(screen.getByText(/\+67% security/i)).toBeInTheDocument()
+    expect(screen.getByRole("heading", { name: "Task Coach" })).toBeInTheDocument()
+    expect(screen.getByRole("heading", { name: "Morrow" })).toBeInTheDocument()
+    expect(screen.getByText("MoodSwings")).toBeInTheDocument()
+    expect(screen.getByText("Task Manager")).toBeInTheDocument()
   })
 
   it("restores night only when that choice is stored", async () => {
