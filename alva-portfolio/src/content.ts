@@ -14,23 +14,23 @@ export const links = {
 
 export const copy = {
   brand: { light: "Alva Si", dark: "Alva, after hours" },
-  themeAria: { light: "Switch to dark mode", dark: "Switch to light mode" },
+  themeAria: { light: "Switch to after hours", dark: "Switch to light mode" },
   nightCue: "Night →",
   aquariusFact: "Fun fact: I'm scared of heights - but wanted a skydiving license.",
-  eyebrow: "Software engineer intern · Hong Kong",
+  eyebrow: { light: "SleekFlow · Hong Kong", dark: "After hours" },
   heroName: { light: "Alva.", dark: "Alva here." },
   heroKickerLight: "Hello, I’m",
   heroKickerDark: "Salutations,",
   heroLede: {
-    light: "Software engineer in Hong Kong. Currently interning at SleekFlow.",
+    light: "I build software that’s useful in practice — and a little pretty.",
     dark: "Shipping product at SleekFlow. Side quests after dark.",
   },
   heroCta: { light: "See My Work", dark: "View the Work" },
   aboutTitle: { light: "A Bit About Me", dark: "About" },
   aboutP1: {
     light:
-      "Started in medical biosciences (yes, I finished), wandered through management, then landed in computing. Happiest when what I make is useful in practice and nice to look at.",
-    dark: "Unconventional path into software. Want what I build to be useful — and a little pretty.",
+      "Started in medical biosciences (yes, I finished), wandered through management, then landed in computing.",
+    dark: "Unconventional path into software — biosciences, then management, then code.",
   },
   aboutP2: {
     light: "When I’m not at a keyboard I’m usually doing my nails, getting sushi, or at pilates.",

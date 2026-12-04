@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>Alva Si</title>
@@ -14,13 +14,7 @@
     <script>
       (() => {
         const night = (() => {
-          try {
-            const stored = localStorage.getItem("alva-theme")
-            if (stored === null) return true
-            return stored === "night"
-          } catch {
-            return true
-          }
+          try { return localStorage.getItem("alva-theme") === "night" } catch { return false }
         })()
         const root = document.documentElement
         if (night) root.setAttribute("data-dark", "true")

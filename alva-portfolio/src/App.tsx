@@ -266,7 +266,7 @@ function Hero({ dark }: { dark: boolean }) {
 
       <div className="site-wrap hero-stage">
         <div className="hero-in">
-          <p className="eyebrow hero-eyebrow">{copy.eyebrow}</p>
+          <p className="eyebrow hero-eyebrow">{voice(dark, copy.eyebrow.light, copy.eyebrow.dark)}</p>
           <h1 className="hero-title">
             {dark ? (
               <>
@@ -649,11 +649,9 @@ function Contact({ dark }: { dark: boolean }) {
 
 export function storedNight() {
   try {
-    const stored = localStorage.getItem(THEME_KEY)
-    if (stored === null) return true
-    return stored === "night"
+    return localStorage.getItem(THEME_KEY) === "night"
   } catch {
-    return true
+    return false
   }
 }
 
