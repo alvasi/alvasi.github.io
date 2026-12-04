@@ -6,7 +6,6 @@ import {
   experience,
   links,
   navItems,
-  nightBlobs,
   paletteCycle,
   projectsByPlacement,
   skills,
@@ -248,22 +247,6 @@ function Nav({
 function Hero({ dark }: { dark: boolean }) {
   return (
     <section id="hero" className="site-section-hero">
-      {dark && nightBlobs.map((blob) => (
-        <div
-          key={`${blob.x}-${blob.y}`}
-          className="blob"
-          aria-hidden="true"
-          style={{
-            left: blob.x,
-            top: blob.y,
-            width: blob.size,
-            height: blob.size,
-            backgroundColor: blob.color,
-            filter: `blur(${blob.blur})`,
-          }}
-        />
-      ))}
-
       <div className="site-wrap hero-stage">
         <div className="hero-in">
           <p className="eyebrow hero-eyebrow">{voice(dark, copy.eyebrow.light, copy.eyebrow.dark)}</p>

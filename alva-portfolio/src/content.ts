@@ -272,8 +272,3 @@ export const education = [
 ]
 
 export const paletteCycle = ["var(--p-1)", "var(--p-2)", "var(--p-3)", "var(--p-4)"]
-
-export const nightBlobs = [
-  { x: "62%", y: "8%", size: "420px", color: "var(--p-blob-1)", blur: "100px" },
-  { x: "6%", y: "58%", size: "280px", color: "var(--p-blob-3)", blur: "90px" },
-]
