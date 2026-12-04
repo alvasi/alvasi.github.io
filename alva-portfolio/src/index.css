@@ -63,9 +63,15 @@
   --scribble-opacity-soft: 0;
   --scribble-opacity-mid: 0;
   --glow-mix: 0%;
-  --shadow: 0 14px 36px color-mix(in srgb, var(--p-shade) 9%, transparent);
-  --shadow-hover: 0 20px 48px color-mix(in srgb, var(--p-shade) 14%, transparent);
-  --shadow-featured: 0 22px 56px color-mix(in srgb, var(--p-shade) 12%, transparent);
+  --shadow:
+    0 1px 2px color-mix(in srgb, var(--p-shade) 5%, transparent),
+    0 10px 28px color-mix(in srgb, var(--p-shade) 8%, transparent);
+  --shadow-hover:
+    0 2px 4px color-mix(in srgb, var(--p-shade) 6%, transparent),
+    0 16px 40px color-mix(in srgb, var(--p-shade) 12%, transparent);
+  --shadow-featured:
+    0 2px 4px color-mix(in srgb, var(--p-shade) 6%, transparent),
+    0 18px 48px color-mix(in srgb, var(--p-shade) 11%, transparent);
   --scanline: transparent;
   --media-chrome: var(--p-paper);
   --media-panel: color-mix(in srgb, var(--p-ink) 3%, var(--p-sunken));
@@ -228,9 +234,18 @@ button {
   --scribble-opacity-soft: 0.25;
   --scribble-opacity-mid: 0.3;
   --glow-mix: 0%;
-  --shadow: 0 24px 60px color-mix(in srgb, var(--p-shade) 72%, transparent), 0 0 50px color-mix(in srgb, var(--p-ink) 6%, transparent);
-  --shadow-hover: 0 30px 76px color-mix(in srgb, var(--p-shade) 82%, transparent), 0 0 0 1px color-mix(in srgb, var(--p-primary) 24%, transparent);
-  --shadow-featured: 0 30px 80px color-mix(in srgb, var(--p-shade) 78%, transparent), 0 0 72px color-mix(in srgb, var(--p-primary) 12%, transparent);
+  --shadow:
+    0 2px 4px color-mix(in srgb, var(--p-shade) 28%, transparent),
+    0 14px 36px color-mix(in srgb, var(--p-shade) 42%, transparent),
+    0 0 40px color-mix(in srgb, var(--p-ink) 5%, transparent);
+  --shadow-hover:
+    0 4px 8px color-mix(in srgb, var(--p-shade) 32%, transparent),
+    0 20px 48px color-mix(in srgb, var(--p-shade) 48%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--p-primary) 22%, transparent);
+  --shadow-featured:
+    0 2px 6px color-mix(in srgb, var(--p-shade) 30%, transparent),
+    0 18px 48px color-mix(in srgb, var(--p-shade) 46%, transparent),
+    0 0 64px color-mix(in srgb, var(--p-primary) 14%, transparent);
   --scanline: transparent;
   --media-chrome: var(--p-paper);
   --media-panel: color-mix(in srgb, var(--p-ink) 5%, var(--p-paper));
