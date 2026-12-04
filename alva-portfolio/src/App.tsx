@@ -694,6 +694,15 @@ export default function App() {
 
   return (
     <div className="site-root" {...(dark ? { "data-dark": "true" } : {})}>
+      {dark && (
+        <div className="night-sky" aria-hidden="true">
+          <div className="night-sky__nebula night-sky__nebula--sage" />
+          <div className="night-sky__nebula night-sky__nebula--rose" />
+          <div className="night-sky__veil" />
+          <div className="night-sky__stars" />
+          <div className="night-sky__grain" />
+        </div>
+      )}
       <a className="skip-link" href="#main" {...(menuOpen ? { inert: true } : {})}>
         Skip to content
       </a>
