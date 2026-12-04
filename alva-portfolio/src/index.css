@@ -217,8 +217,8 @@ button {
   --p-blob-3: #143028;
   --p-blob-4: #281420;
   --p-grain: color-mix(in srgb, var(--p-ink) 55%, transparent);
-  --p-nebula-sage: color-mix(in srgb, var(--p-1) 28%, transparent);
-  --p-nebula-rose: color-mix(in srgb, var(--p-2) 22%, transparent);
+  --p-nebula-sage: color-mix(in srgb, var(--p-1) 32%, transparent);
+  --p-nebula-rose: color-mix(in srgb, var(--p-2) 34%, transparent);
 
   --p-star: var(--p-ink);
   --p-star-soft: color-mix(in srgb, var(--p-ink) 42%, transparent);
@@ -284,9 +284,10 @@ button {
   background-color: var(--p-canvas);
   background-image:
     radial-gradient(ellipse 85% 70% at -5% 80%, var(--p-nebula-sage), transparent 72%),
-    radial-gradient(ellipse 70% 55% at 5% 35%, color-mix(in srgb, var(--p-1) 14%, transparent), transparent 70%),
-    radial-gradient(ellipse 75% 80% at 105% 45%, var(--p-nebula-rose), transparent 70%),
-    radial-gradient(ellipse 55% 45% at 92% 88%, color-mix(in srgb, var(--p-2) 12%, transparent), transparent 68%),
+    radial-gradient(ellipse 70% 55% at 5% 35%, color-mix(in srgb, var(--p-1) 16%, transparent), transparent 70%),
+    radial-gradient(ellipse 80% 90% at 108% 38%, var(--p-nebula-rose), transparent 68%),
+    radial-gradient(ellipse 60% 55% at 98% 70%, color-mix(in srgb, var(--p-2) 20%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 88% 18%, color-mix(in srgb, var(--p-2) 14%, transparent), transparent 65%),
     radial-gradient(ellipse 90% 40% at 50% 115%, color-mix(in srgb, var(--p-1) 8%, transparent), transparent 65%);
 }
 
@@ -332,10 +333,10 @@ button {
 
 /* Fine film grain */
 .site-root[data-dark="true"]::after {
-  opacity: 0.22;
+  opacity: 0.32;
   mix-blend-mode: soft-light;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
 }
 
 * {
@@ -659,11 +660,11 @@ html[data-dark="true"] .hero-eyebrow {
 }
 
 html[data-dark="true"] .hero-name {
-  color: var(--primary);
+  color: var(--p-ink);
   font-size: clamp(3rem, 7vw, 5.5rem);
   line-height: 1.08;
   letter-spacing: -0.02em;
-  text-shadow: 0 18px 50px color-mix(in srgb, var(--p-primary) 25%, transparent);
+  text-shadow: 0 18px 50px color-mix(in srgb, var(--p-ink) 12%, transparent);
 }
 
 .light-orb {
