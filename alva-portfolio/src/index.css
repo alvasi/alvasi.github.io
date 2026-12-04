@@ -21,24 +21,25 @@
   :root = light, [data-dark="true"] = the dark mapping of the same names.
 */
 :root {
-  --p-canvas: #eef1f4;
-  --p-ink: #1a1c1f;
-  --p-paper: #f7f8fa;
-  --p-muted: #e8ebef;
-  --p-muted-ink: #5c6570;
-  --p-line: #d5dae0;
-  --p-primary: #1a1c1f;
-  --p-on-primary: #eef1f4;
-  --p-accent: #8a9a8e;
-  --p-warm: #d9dde3;
-  --p-coral: #c5b4b0;
-  --p-sunken: #e8ebef;
+  --p-canvas: #f3f1ec;
+  --p-ink: #16181c;
+  --p-paper: #fffcf8;
+  --p-muted: #ebe7e0;
+  --p-muted-ink: #5f646c;
+  --p-line: #ddd7ce;
+  --p-primary: #1c2420;
+  --p-on-primary: #f3f1ec;
+  --p-accent: #6f8f7a;
+  --p-warm: #e4ddd2;
+  --p-coral: #c9b2a8;
+  --p-sunken: #ebe7e0;
   --p-inverse: #070910;
+  --p-shade: #0a0c10;
 
-  --p-1: #7f9e90;
+  --p-1: #6f8f7a;
   --p-2: #b0899a;
   --p-3: #b49a78;
-  --p-4: #8a9a8e;
+  --p-4: #7a8f9c;
 
   --p-blob-1: transparent;
   --p-blob-2: transparent;
@@ -62,12 +63,13 @@
   --scribble-opacity-soft: 0;
   --scribble-opacity-mid: 0;
   --glow-mix: 0%;
-  --shadow: none;
-  --shadow-hover: none;
+  --shadow: 0 14px 36px color-mix(in srgb, var(--p-shade) 9%, transparent);
+  --shadow-hover: 0 20px 48px color-mix(in srgb, var(--p-shade) 14%, transparent);
+  --shadow-featured: 0 22px 56px color-mix(in srgb, var(--p-shade) 12%, transparent);
   --scanline: transparent;
   --media-chrome: var(--p-paper);
-  --media-panel: var(--p-sunken);
-  --media-line: color-mix(in srgb, var(--p-ink) 12%, transparent);
+  --media-panel: color-mix(in srgb, var(--p-ink) 3%, var(--p-sunken));
+  --media-line: color-mix(in srgb, var(--p-ink) 10%, transparent);
 
   --background: var(--p-canvas);
   --foreground: var(--p-ink);
@@ -186,27 +188,28 @@ button {
   color-scheme: dark;
   --p-canvas: #070910;
   --p-ink: #e8ecf4;
-  --p-paper: #10141c;
+  --p-paper: #121722;
   --p-muted: #0c1018;
-  --p-muted-ink: #8a92a8;
-  --p-line: #1e2433;
+  --p-muted-ink: #939aab;
+  --p-line: #232a3a;
   --p-primary: #9db8aa;
   --p-on-primary: #070910;
-  --p-accent: #c4b0dc;
+  --p-accent: #c4a0b0;
   --p-warm: #c4a07a;
   --p-coral: #8eb8b0;
   --p-sunken: #0c1018;
-  --p-inverse: #f9f6f1;
+  --p-inverse: #f4f1ea;
+  --p-shade: #000000;
 
   --p-1: #9db8aa;
   --p-2: #c4a0b0;
   --p-3: #c4a07a;
-  --p-4: #c4b0dc;
+  --p-4: #8eb0c4;
 
   --p-blob-1: #142028;
-  --p-blob-2: #1c1430;
+  --p-blob-2: #241820;
   --p-blob-3: #101828;
-  --p-blob-4: #241018;
+  --p-blob-4: #1a1420;
 
   --p-star: var(--p-ink);
   --p-star-soft: color-mix(in srgb, var(--p-ink) 42%, transparent);
@@ -225,13 +228,14 @@ button {
   --scribble-opacity-soft: 0.25;
   --scribble-opacity-mid: 0.3;
   --glow-mix: 0%;
-  --shadow: 0 10px 32px color-mix(in srgb, var(--p-inverse) 50%, transparent);
-  --shadow-hover: 0 18px 48px color-mix(in srgb, var(--p-inverse) 60%, transparent), 0 0 0 1px color-mix(in srgb, var(--p-accent) 20%, transparent);
+  --shadow: 0 24px 60px color-mix(in srgb, var(--p-shade) 72%, transparent), 0 0 50px color-mix(in srgb, var(--p-ink) 6%, transparent);
+  --shadow-hover: 0 30px 76px color-mix(in srgb, var(--p-shade) 82%, transparent), 0 0 0 1px color-mix(in srgb, var(--p-primary) 24%, transparent);
+  --shadow-featured: 0 30px 80px color-mix(in srgb, var(--p-shade) 78%, transparent), 0 0 72px color-mix(in srgb, var(--p-primary) 12%, transparent);
   --scanline: transparent;
   --media-chrome: var(--p-paper);
-  --media-panel: color-mix(in srgb, var(--p-ink) 6%, var(--p-paper));
-  --media-line: color-mix(in srgb, var(--p-ink) 14%, transparent);
-  --radius: 0.4rem;
+  --media-panel: color-mix(in srgb, var(--p-ink) 5%, var(--p-paper));
+  --media-line: color-mix(in srgb, var(--p-ink) 12%, transparent);
+  --radius: 0.55rem;
 
   --background: var(--p-canvas);
   --foreground: var(--p-ink);
@@ -251,10 +255,16 @@ button {
   -webkit-font-smoothing: antialiased;
 }
 
+.site-root:not([data-dark="true"]) {
+  background-image:
+    radial-gradient(ellipse 90% 50% at 0% 0%, color-mix(in srgb, var(--p-1) 8%, transparent), transparent 55%),
+    radial-gradient(ellipse 70% 45% at 100% 10%, color-mix(in srgb, var(--p-warm) 35%, transparent), transparent 50%);
+}
+
 .site-root[data-dark="true"] {
   background-image:
-    radial-gradient(ellipse 80% 55% at 50% -10%, color-mix(in srgb, var(--p-1) 22%, transparent), transparent 58%),
-    radial-gradient(ellipse 50% 40% at 100% 20%, color-mix(in srgb, var(--p-2) 14%, transparent), transparent 50%),
+    radial-gradient(ellipse 80% 55% at 50% -10%, color-mix(in srgb, var(--p-1) 18%, transparent), transparent 58%),
+    radial-gradient(ellipse 50% 40% at 100% 20%, color-mix(in srgb, var(--p-2) 12%, transparent), transparent 50%),
     radial-gradient(ellipse 45% 35% at 0% 90%, color-mix(in srgb, var(--p-1) 10%, transparent), transparent 50%);
 }
 
@@ -701,12 +711,14 @@ html[data-dark="true"] .hero-name {
   background-color: var(--primary);
   color: var(--primary-foreground);
   font-size: 0.95rem;
-  transition: opacity 0.2s, transform 0.2s, background-color 0.4s ease;
+  box-shadow: var(--shadow);
+  transition: opacity 0.2s, transform 0.2s, background-color 0.4s ease, box-shadow 0.2s ease;
 }
 
 .btn-fill:hover {
-  opacity: 0.85;
+  opacity: 0.92;
   transform: translateY(-1px);
+  box-shadow: var(--shadow-hover);
 }
 
 .btn-outline {
@@ -854,21 +866,23 @@ html[data-dark="true"] .hero-name {
   height: 100%;
   min-height: 300px;
   border: 1px solid var(--border);
-  border-radius: calc(var(--radius) + 2px);
+  border-radius: calc(var(--radius) + 4px);
   background: var(--card);
+  box-shadow: var(--shadow);
   overflow: hidden;
   transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 html:not([data-dark="true"]) .project-tile:hover {
-  border-color: var(--foreground);
+  border-color: color-mix(in srgb, var(--p-ink) 35%, var(--border));
+  box-shadow: var(--shadow-hover);
 }
 
 [data-dark="true"] .project-tile {
-  box-shadow: var(--shadow);
+  border-color: color-mix(in srgb, var(--p-ink) 8%, transparent);
 }
 
-[data-dark="true"] .project-tile:hover {
+.project-tile:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-hover);
 }
@@ -1031,10 +1045,14 @@ html:not([data-dark="true"]) .project-tile:hover {
 
 .project-media-featured {
   border: 1px solid var(--border);
-  border-radius: calc(var(--radius) + 2px);
+  border-radius: calc(var(--radius) + 4px);
   overflow: hidden;
   min-height: 340px;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-featured);
+}
+
+[data-dark="true"] .project-media-featured {
+  border-color: color-mix(in srgb, var(--p-ink) 8%, transparent);
 }
 
 .project-media-tile {
