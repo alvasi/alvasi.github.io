@@ -16,6 +16,7 @@ export const copy = {
   brand: { light: "Alva Si", dark: "Alva, after hours" },
   themeAria: { light: "Switch to after hours", dark: "Switch to light mode" },
   nightCue: "Night →",
+  aquariusLabel: "A Q U A R I U S",
   aquariusFact: "Fun fact: I'm scared of heights - but wanted a skydiving license.",
   eyebrow: { light: "SleekFlow · Hong Kong", dark: "After hours" },
   heroName: { light: "Alva.", dark: "Alva here." },

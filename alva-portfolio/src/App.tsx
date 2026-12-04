@@ -249,12 +249,14 @@ function Hero({ dark }: { dark: boolean }) {
     <section id="hero" className="site-section-hero">
       <div className="site-wrap hero-stage">
         <div className="hero-in">
-          <p className="eyebrow hero-eyebrow">{voice(dark, copy.eyebrow.light, copy.eyebrow.dark)}</p>
+          {!dark && (
+            <p className="eyebrow hero-eyebrow">{copy.eyebrow.light}</p>
+          )}
           <h1 className="hero-title">
             {dark ? (
               <>
-                {copy.heroKickerDark}<br />
-                <em className="hero-name">{copy.heroName.dark}</em>
+                <span className="hero-kicker hero-kicker-night">{copy.heroKickerDark}</span>
+                <strong className="hero-name">{copy.heroName.dark}</strong>
               </>
             ) : (
               <>

@@ -192,11 +192,11 @@ button {
 
 [data-dark="true"] {
   color-scheme: dark;
-  --p-canvas: #070910;
-  --p-ink: #e8ecf4;
-  --p-paper: #121722;
-  --p-muted: #0c1018;
-  --p-muted-ink: #939aab;
+  --p-canvas: #030508;
+  --p-ink: #f2f4f8;
+  --p-paper: #0c1018;
+  --p-muted: #070a10;
+  --p-muted-ink: #9aa1b0;
   --p-line: #232a3a;
   --p-primary: #9db8aa;
   --p-on-primary: #070910;
@@ -303,61 +303,65 @@ button {
   inset: 0;
 }
 
-/* Soft sage cloud — left / lower (pre-tinted organic texture) */
+/* Soft sage cloud — left / lower (wispy, not milky) */
 .night-sky__nebula--sage {
-  left: -18%;
-  top: 2%;
+  left: -20%;
+  top: 8%;
   right: auto;
   bottom: auto;
-  width: min(92vw, 1100px);
-  height: min(92vh, 860px);
+  width: min(88vw, 1040px);
+  height: min(86vh, 800px);
   background-image: url("/textures/nebula-sage.png");
   background-size: cover;
   background-position: center;
   opacity: 0.7;
-  filter: blur(28px) saturate(0.95);
+  filter: blur(18px) saturate(1.12);
   mix-blend-mode: screen;
-  transform: scale(1.08);
+  transform: scale(1.06);
 }
 
 /* Soft rose / magenta cloud — right edge */
 .night-sky__nebula--rose {
   left: auto;
-  right: -20%;
-  top: -10%;
+  right: -22%;
+  top: -6%;
   bottom: auto;
-  width: min(86vw, 1040px);
-  height: min(98vh, 920px);
+  width: min(80vw, 960px);
+  height: min(92vh, 880px);
   background-image: url("/textures/nebula-rose.png");
   background-size: cover;
   background-position: center;
-  opacity: 0.82;
-  filter: blur(28px) saturate(1);
+  opacity: 0.72;
+  filter: blur(18px) saturate(1.15);
   mix-blend-mode: screen;
-  transform: scale(1.12);
+  transform: scale(1.1);
 }
 
-/* Keep the reading column calmer than the edges */
+/* Pull the void back to near-black — prototype impact is darkness + pinprick stars */
 .night-sky__veil {
   background:
-    radial-gradient(ellipse 58% 50% at 38% 38%, transparent 45%, color-mix(in srgb, var(--p-canvas) 28%, transparent) 100%);
+    radial-gradient(ellipse 85% 75% at 48% 42%, transparent 18%, color-mix(in srgb, var(--p-shade) 55%, transparent) 100%),
+    radial-gradient(ellipse 60% 45% at 50% 110%, color-mix(in srgb, var(--p-shade) 50%, transparent), transparent 65%),
+    radial-gradient(ellipse 40% 50% at -5% 50%, color-mix(in srgb, var(--p-1) 7%, transparent), transparent 70%),
+    radial-gradient(ellipse 38% 55% at 105% 40%, color-mix(in srgb, var(--p-2) 6%, transparent), transparent 70%);
 }
 
 .night-sky__stars {
   background-image:
     url("/textures/stars.png"),
+    url("/textures/stars.png"),
     url("/textures/stars.png");
-  background-size: cover, 135% 135%;
-  background-position: center, 22% 70%;
-  opacity: 0.88;
+  background-size: cover, 155% 155%, 210% 210%;
+  background-position: center, 30% 65%, 70% 20%;
+  opacity: 1;
   mix-blend-mode: screen;
 }
 
 .night-sky__grain {
-  opacity: 0.22;
-  mix-blend-mode: soft-light;
+  opacity: 0.11;
+  mix-blend-mode: overlay;
   background-image: url("/textures/grain.png");
-  background-size: 150px 150px;
+  background-size: 140px 140px;
   background-repeat: repeat;
 }
 
@@ -646,8 +650,8 @@ html[data-dark="true"] .hero-stage {
 }
 
 [data-dark="true"] .hero-title {
-  font-size: clamp(3rem, 7vw, 5.5rem);
-  line-height: 1.12;
+  font-size: clamp(3.25rem, 7.5vw, 5.75rem);
+  line-height: 1.05;
 }
 
 .hero-lede {
@@ -673,6 +677,16 @@ html[data-dark="true"] .hero-eyebrow {
   margin-bottom: var(--hero-name-gap);
 }
 
+.hero-kicker-night {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.05rem, 2vw, 1.45rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--p-ink) 72%, transparent);
+  margin-bottom: 0.85rem;
+}
+
 .hero-name {
   display: block;
   font-style: italic;
@@ -684,11 +698,13 @@ html[data-dark="true"] .hero-eyebrow {
 }
 
 html[data-dark="true"] .hero-name {
+  font-style: normal;
+  font-weight: 600;
   color: var(--p-ink);
-  font-size: clamp(3rem, 7vw, 5.5rem);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  text-shadow: 0 18px 50px color-mix(in srgb, var(--p-ink) 12%, transparent);
+  font-size: clamp(3.5rem, 8vw, 6.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-shadow: 0 0 60px color-mix(in srgb, var(--p-ink) 18%, transparent);
 }
 
 .light-orb {
@@ -792,18 +808,23 @@ html[data-dark="true"] .hero-name {
 }
 
 [data-dark="true"] .btn-fill {
-  background-color: color-mix(in srgb, var(--p-1) 58%, var(--p-canvas));
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  background-color: color-mix(in srgb, var(--p-1) 32%, var(--p-canvas));
   color: var(--p-ink);
   box-shadow:
-    0 0 28px color-mix(in srgb, var(--p-1) 28%, transparent),
-    var(--shadow);
+    0 0 0 1px color-mix(in srgb, var(--p-1) 22%, transparent),
+    0 0 36px color-mix(in srgb, var(--p-1) 32%, transparent),
+    0 12px 40px color-mix(in srgb, var(--p-shade) 55%, transparent);
 }
 
 [data-dark="true"] .btn-fill:hover {
-  background-color: color-mix(in srgb, var(--p-1) 68%, var(--p-canvas));
+  background-color: color-mix(in srgb, var(--p-1) 42%, var(--p-canvas));
   box-shadow:
-    0 0 36px color-mix(in srgb, var(--p-1) 34%, transparent),
-    var(--shadow-hover);
+    0 0 0 1px color-mix(in srgb, var(--p-1) 30%, transparent),
+    0 0 48px color-mix(in srgb, var(--p-1) 40%, transparent),
+    0 16px 44px color-mix(in srgb, var(--p-shade) 60%, transparent);
 }
 
 .btn-outline {
@@ -2055,23 +2076,36 @@ html:not([data-dark="true"]) .project-tile:hover {
 
 .aquarius-sign {
   box-sizing: border-box;
-  margin: 0.2rem 0 0;
+  margin: 0.55rem 0 0;
   padding: 0 9%;
   min-height: 1.3em;
   width: 100%;
   text-align: center;
   font-family: var(--font-body);
-  font-size: 0.88rem;
-  font-style: italic;
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 500;
   line-height: 1.45;
-  letter-spacing: 0.01em;
-  color: var(--p-star-mid);
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--p-ink) 55%, transparent);
   opacity: 0;
   transition: opacity 0.9s ease;
 }
 
 .aquarius-sign.is-on {
   opacity: 1;
+}
+
+.aquarius-sign.is-fact {
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.88rem;
+  letter-spacing: 0.01em;
+  text-indent: 0;
+  text-transform: none;
+  color: var(--p-star-mid);
 }
 
 @media (max-width: 900px) {
