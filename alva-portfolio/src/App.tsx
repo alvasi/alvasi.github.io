@@ -353,7 +353,9 @@ function ProjectMedia({ project, size = "tile" }: { project: Project; size?: "fe
             <span className="media-ide-chrome-title">Solidity IDE</span>
           </div>
           <div className="media-ide-body">
-            <aside className="media-ide-rail" />
+            <aside className="media-ide-rail" aria-hidden="true">
+              <span /><span /><span /><span />
+            </aside>
             <aside className="media-ide-files">
               <p className="media-ide-files-label">Explorer</p>
               <ul>

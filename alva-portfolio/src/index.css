@@ -839,6 +839,11 @@ html[data-dark="true"] .hero-name {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  height: 100%;
+}
+
+.project-tile-grid > .reveal > .project-tile {
+  flex: 1;
 }
 
 .project-tile {
@@ -846,7 +851,8 @@ html[data-dark="true"] .hero-name {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(140px, 0.95fr);
   align-items: stretch;
-  min-height: 240px;
+  height: 100%;
+  min-height: 300px;
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) + 2px);
   background: var(--card);
@@ -1081,12 +1087,24 @@ html:not([data-dark="true"]) .project-tile:hover {
 }
 
 .media-ide-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 0.35rem;
   border-right: 1px solid var(--media-line);
-  background:
-    linear-gradient(var(--media-line), var(--media-line)) 50% 18% / 10px 10px no-repeat,
-    linear-gradient(var(--media-line), var(--media-line)) 50% 32% / 10px 10px no-repeat,
-    linear-gradient(var(--media-line), var(--media-line)) 50% 46% / 10px 10px no-repeat,
-    color-mix(in srgb, var(--p-ink) 3%, var(--media-chrome));
+  background: color-mix(in srgb, var(--p-ink) 3%, var(--media-chrome));
+}
+
+.media-ide-rail span {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--p-ink) 22%, transparent);
+}
+
+.media-ide-rail span:first-child {
+  background: color-mix(in srgb, var(--p-primary) 55%, transparent);
 }
 
 .media-ide-files {
