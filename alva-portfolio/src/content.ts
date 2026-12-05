@@ -14,34 +14,41 @@ export const links = {
 
 export const copy = {
   brand: { light: "Alva Si", dark: "Alva, after hours" },
-  themeAria: { light: "Switch to dark mode", dark: "Switch to light mode" },
+  themeAria: { light: "Switch to after hours", dark: "Switch to light mode" },
   nightCue: "Night →",
+  aquariusLabel: "A Q U A R I U S",
   aquariusFact: "Fun fact: I'm scared of heights - but wanted a skydiving license.",
-  eyebrow: "Software engineer intern · Hong Kong",
+  eyebrow: { light: "SleekFlow · Hong Kong", dark: "After hours" },
   heroName: { light: "Alva.", dark: "Alva here." },
   heroKickerLight: "Hello, I’m",
   heroKickerDark: "Salutations,",
   heroLede: {
-    light: "Software engineer in Hong Kong. Currently interning at SleekFlow.",
+    light: "I build software that’s useful in practice — and a little pretty.",
     dark: "Shipping product at SleekFlow. Side quests after dark.",
   },
   heroCta: { light: "See My Work", dark: "View the Work" },
   aboutTitle: { light: "A Bit About Me", dark: "About" },
   aboutP1: {
     light:
-      "Started in medical biosciences (yes, I finished), wandered through management, then landed in computing. Happiest when what I make is useful in practice and nice to look at.",
-    dark: "Unconventional path into software. Want what I build to be useful — and a little pretty.",
+      "Started in medical biosciences (yes, I finished), wandered through management, then landed in computing.",
+    dark: "Unconventional path into software — biosciences, then management, then code.",
   },
   aboutP2: {
     light: "When I’m not at a keyboard I’m usually doing my nails, getting sushi, or at pilates.",
     dark: "Outside work: nails, sushi, pilates, concerts, and games.",
   },
   skillsTitle: { light: "Skills & Tools", dark: "What I Use" },
-  projectsTitle: { light: "Selected Projects", dark: "What I’ve Been Building" },
+  projectsTitle: { light: "Selected Work", dark: "Selected Work" },
   projectsIntro: {
     light: "A few things I’ve made — including ones that are still in progress.",
     dark: "A few things I’ve shipped — some are still iterating.",
   },
+  projectsFeaturedEyebrow: "Featured",
+  projectsSupportKicker: "Also",
+  projectsSupportTitle: "Supporting Projects",
+  projectsSupportIntro: "Smaller builds in the same practice.",
+  projectsArchive: "Archive",
+  projectsMore: "More",
   resumeTitle: { light: "Resume", dark: "Experience" },
   resumeIntro: {
     light: "Messaging SaaS, computer vision, and a bioinformatics lab.",
@@ -59,62 +66,145 @@ export const copy = {
 } as const
 
 export type ProjectKind = "Solo" | "Group"
+export type MediaKind = "ide" | "menubar" | "phone" | "web"
+export type ProjectPlacement = "featured" | "tile" | "archive"
 
 export type Project = {
   name: string
+  slug: string
   kind: ProjectKind
+  placement: ProjectPlacement
+  priority: number
   description: string
+  hook: string
+  outcome: string
   stack: string[]
   github: string | null
   live: string | null
+  media: { kind: MediaKind; src: string | null; alt: string }
 }
 
 export const projects: Project[] = [
   {
-    name: "Task Coach",
+    name: "A Smarter Smart Contract IDE",
+    slug: "remix-ide",
     kind: "Solo",
+    placement: "featured",
+    priority: 1,
+    description:
+      "Remix-style smart-contract IDE with integrated security analysis — static checks, risk scoring, and inline guidance for real workflows. MSc individual project (79%).",
+    hook: "Security-focused Remix plugin for AI-generated contracts.",
+    outcome: "+67% security vs baseline · under $0.003/run",
+    stack: ["TypeScript", "React", "Solidity"],
+    github: "https://github.com/alvasi/remix-contract-generator",
+    live: null,
+    media: {
+      kind: "ide",
+      src: null,
+      alt: "Smart-contract IDE with security analysis panel",
+    },
+  },
+  {
+    name: "Task Coach",
+    slug: "task-coach",
+    kind: "Solo",
+    placement: "tile",
+    priority: 2,
     description:
       "A macOS menu-bar app that quizzes you on your AI-assisted coding sessions and teaches fact-checked software engineering practice from a sourced playbook.",
+    hook: "AI-powered coding quizzes from your menu bar.",
+    outcome: "macOS · SwiftUI · Solo",
     stack: ["Swift", "SwiftUI", "macOS"],
     github: "https://github.com/alvasi/task-coach",
     live: null,
+    media: {
+      kind: "menubar",
+      src: null,
+      alt: "Task Coach macOS menu-bar quiz window",
+    },
   },
   {
     name: "Morrow",
+    slug: "morrow",
     kind: "Group",
+    placement: "tile",
+    priority: 3,
     description:
       "In progress. An iOS app that serves three curated digest articles each day, then uses AI conversations to prompt reflection and divert users away from endless scrolling.",
+    hook: "A daily digest to slow down and reflect.",
+    outcome: "In progress",
     stack: ["Swift", "SwiftUI", "Python", "FastAPI"],
     github: null,
     live: "https://morrow-web-sable.vercel.app/",
+    media: {
+      kind: "phone",
+      src: null,
+      alt: "Morrow iOS daily digest screen",
+    },
   },
   {
-    name: "A Smarter Smart Contract IDE",
+    name: "Wilting Flowers",
+    slug: "wilting-flowers",
     kind: "Solo",
+    placement: "archive",
+    priority: 4,
     description:
-      "MSc individual project (79%): a security-focused Remix plugin that improved AI-generated smart-contract security by 67% versus the baseline co-pilot, at under USD\u00a00.003 per run.",
-    stack: ["TypeScript", "React", "Smart Contracts"],
-    github: "https://github.com/alvasi/remix-contract-generator",
-    live: null,
+      "Two-player hangman for friends. Each wrong guess drops an orchard flower; after six misses, the plant wilts. React UI on GitHub Pages with a FastAPI rooms backend.",
+    hook: "Hangman with friends — wrong guesses wilt the orchard.",
+    outcome: "Hangman · friends",
+    stack: ["TypeScript", "React", "FastAPI"],
+    github: "https://github.com/alvasi/wilting-flower",
+    live: "https://alvasi.github.io/wilting-flower/",
+    media: {
+      kind: "web",
+      src: null,
+      alt: "Wilting Flowers hangman game",
+    },
   },
   {
     name: "MoodSwings",
+    slug: "moodswings",
     kind: "Group",
+    placement: "archive",
+    priority: 5,
     description:
       "IC Hack 2024 Newcomers Runner-up. Recommends Spotify playlists from facial-expression mood detection and personal music preferences.",
+    hook: "IC Hack 2024 Newcomers Runner-up.",
+    outcome: "IC Hack 2024 Newcomers Runner-up",
     stack: ["Web App", "Spotify API"],
     github: null,
     live: "https://devpost.com/software/moodswings",
+    media: {
+      kind: "web",
+      src: null,
+      alt: "MoodSwings project on Devpost",
+    },
   },
   {
     name: "Task Manager",
+    slug: "task-manager",
     kind: "Solo",
+    placement: "archive",
+    priority: 6,
     description: "A full-stack task management app where users can create, update, and share tasks with others.",
+    hook: "Full-stack tasks with sharing.",
+    outcome: "React · Flask · PostgreSQL",
     stack: ["React", "Flask", "PostgreSQL"],
     github: "https://github.com/alvasi/todolist",
     live: null,
+    media: {
+      kind: "web",
+      src: null,
+      alt: "Task Manager web app",
+    },
   },
 ]
+
+export function projectsByPlacement(placement: ProjectPlacement): Project[] {
+  return projects
+    .filter((project) => project.placement === placement)
+    .sort((a, b) => a.priority - b.priority)
+}
 
 export const skills = [
   { name: "TypeScript", cat: "lang" },
@@ -202,8 +292,3 @@ export const education = [
 ]
 
 export const paletteCycle = ["var(--p-1)", "var(--p-2)", "var(--p-3)", "var(--p-4)"]
-
-export const nightBlobs = [
-  { x: "62%", y: "8%", size: "420px", color: "var(--p-blob-1)", blur: "100px" },
-  { x: "6%", y: "58%", size: "280px", color: "var(--p-blob-3)", blur: "90px" },
-]

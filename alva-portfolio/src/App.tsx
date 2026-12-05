@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useLayoutEffect, type CSSProperties, type ReactNode } from "react"
+import { useState, useRef, useEffect, type CSSProperties, type ReactNode } from "react"
 import { Aquarius } from "./Aquarius"
 import {
   copy,
@@ -6,16 +6,18 @@ import {
   experience,
   links,
   navItems,
-  nightBlobs,
   paletteCycle,
-  projects,
+  projectsByPlacement,
   skills,
   voice,
   type Project,
 } from "./content"
 
 export const THEME_KEY = "alva-theme"
-const CANVAS = { light: "#f7f6f3", night: "#070910" }
+
+function canvasToken() {
+  return getComputedStyle(document.documentElement).getPropertyValue("--p-canvas").trim()
+}
 
 function Reveal({
   children,
@@ -195,7 +197,6 @@ function Nav({
       <nav
         ref={navRef}
         className={`site-nav${scrolled ? " is-scrolled" : ""}${menuOpen ? " is-open" : ""}`}
-        style={{ backgroundColor: dark ? CANVAS.night : CANVAS.light }}
       >
         <div className="site-nav-inner">
           <span className="nav-brand">{voice(dark, copy.brand.light, copy.brand.dark)}</span>
@@ -246,30 +247,16 @@ function Nav({
 function Hero({ dark }: { dark: boolean }) {
   return (
     <section id="hero" className="site-section-hero">
-      {dark && nightBlobs.map((blob) => (
-        <div
-          key={`${blob.x}-${blob.y}`}
-          className="blob"
-          aria-hidden="true"
-          style={{
-            left: blob.x,
-            top: blob.y,
-            width: blob.size,
-            height: blob.size,
-            backgroundColor: blob.color,
-            filter: `blur(${blob.blur})`,
-          }}
-        />
-      ))}
-
       <div className="site-wrap hero-stage">
         <div className="hero-in">
-          <p className="eyebrow hero-eyebrow">{copy.eyebrow}</p>
+          {!dark && (
+            <p className="eyebrow hero-eyebrow">{copy.eyebrow.light}</p>
+          )}
           <h1 className="hero-title">
             {dark ? (
               <>
-                {copy.heroKickerDark}<br />
-                <em className="hero-name">{copy.heroName.dark}</em>
+                <span className="hero-kicker hero-kicker-night">{copy.heroKickerDark}</span>
+                <strong className="hero-name">{copy.heroName.dark}</strong>
               </>
             ) : (
               <>
@@ -306,36 +293,158 @@ function About({ dark }: { dark: boolean }) {
         </Reveal>
         <Reveal delay={120}>
           <h3 className="kicker kicker-skills">{voice(dark, copy.skillsTitle.light, copy.skillsTitle.dark)}</h3>
-          <div className="chip-row">
-            {skills.map((skill) => (
-              <span key={skill.name} className={`skill-chip skill-chip-${skill.cat}`}>{skill.name}</span>
-            ))}
-          </div>
+          <p className="skill-list">
+            {skills.map((skill) => skill.name).join(" · ")}
+          </p>
         </Reveal>
       </div>
     </section>
   )
 }
 
-function ProjectCard({ project, accent }: { project: Project; accent: string }) {
+function ProjectLinks({ project }: { project: Project }) {
   return (
-    <article className="project-card" style={{ ["--card-accent" as string]: accent }}>
-      <div className="project-card-bar" />
-      <div className="project-card-body">
-        <div className="project-card-head">
-          <h3 className="project-card-title">{project.name}</h3>
-          <span className="project-kind">{project.kind}</span>
+    <div className="project-links">
+      {project.github && (
+        <ExtLink href={project.github} className="project-link" label="GitHub" kind="github">
+          GitHub ↗
+        </ExtLink>
+      )}
+      {project.live && (
+        <ExtLink href={project.live} className="project-link" label="Live site" kind="live">
+          Live ↗
+        </ExtLink>
+      )}
+    </div>
+  )
+}
+
+function ProjectMedia({ project, size = "tile" }: { project: Project; size?: "featured" | "tile" }) {
+  const kind = project.media.kind
+  return (
+    <div
+      className={`project-media project-media-${kind} project-media-${size}`}
+      role="img"
+      aria-label={project.media.alt}
+    >
+      {kind === "ide" && (
+        <div className="media-ide" aria-hidden="true">
+          <div className="media-ide-chrome">
+            <span className="media-dot" />
+            <span className="media-dot" />
+            <span className="media-dot" />
+            <span className="media-ide-chrome-title">Solidity IDE</span>
+          </div>
+          <div className="media-ide-body">
+            <aside className="media-ide-rail" aria-hidden="true">
+              <span /><span /><span /><span />
+            </aside>
+            <aside className="media-ide-files">
+              <p className="media-ide-files-label">Explorer</p>
+              <ul>
+                <li className="is-folder">contracts</li>
+                <li className="is-file is-active">TokenVault.sol</li>
+                <li className="is-file">VaultFactory.sol</li>
+                <li className="is-folder">tests</li>
+                <li className="is-file">vault.spec.ts</li>
+              </ul>
+            </aside>
+            <div className="media-ide-editor">
+              <div className="media-ide-tabs">
+                <span className="is-active">TokenVault.sol</span>
+                <span>VaultFactory.sol</span>
+              </div>
+              <pre className="media-ide-code">
+                <code>
+                  <span className="tok-kw">pragma</span> <span className="tok-type">solidity</span> <span className="tok-num">^0.8.20</span>;{"\n"}
+                  <span className="tok-kw">import</span> <span className="tok-str">&quot;./Ownable.sol&quot;</span>;{"\n\n"}
+                  <span className="tok-kw">contract</span> <span className="tok-type">TokenVault</span> {"{"}{"\n"}
+                  {"  "}<span className="tok-kw">function</span> <span className="tok-fn">deposit</span>() <span className="tok-kw">external</span> <span className="tok-kw">payable</span> {"{"}{"\n"}
+                  {"    "}balances[msg.sender] += msg.value;{"\n"}
+                  {"  }"}{"\n"}
+                  {"}"}
+                </code>
+              </pre>
+            </div>
+            <aside className="media-ide-security">
+              <div className="media-ide-gauge">
+                <strong>84</strong>
+                <span>/100</span>
+              </div>
+              <p className="media-ide-gauge-label">Security · Good</p>
+              <ul className="media-ide-risks">
+                <li><span>Access Control</span><em>92</em></li>
+                <li><span>Input Validation</span><em>78</em></li>
+                <li><span>Reentrancy</span><em>81</em></li>
+              </ul>
+              <p className="media-ide-findings">0 critical · 2 medium · 5 low</p>
+            </aside>
+          </div>
         </div>
-        <p className="project-card-desc">{project.description}</p>
-        <div className="stack-row">
-          {project.stack.map((item) => (
-            <span key={item} className="stack-chip">{item}</span>
-          ))}
+      )}
+      {kind === "menubar" && (
+        <div className="media-menubar" aria-hidden="true">
+          <div className="media-menubar-os">
+            <span /><span /><span />
+          </div>
+          <div className="media-menubar-panel">
+            <header className="media-menubar-head">
+              <strong>Task Coach</strong>
+              <span>3 quizzes</span>
+            </header>
+            <p className="media-menubar-q">Binary Search Trees — time complexity of search?</p>
+            <ul className="media-menubar-choices">
+              <li>A · O(n)</li>
+              <li className="is-selected">B · O(log n)</li>
+              <li>C · O(1)</li>
+            </ul>
+            <div className="media-menubar-actions">
+              <span>Explain</span>
+              <span className="is-primary">Submit</span>
+            </div>
+          </div>
         </div>
-        <div className="project-links">
+      )}
+      {kind === "phone" && (
+        <div className="media-phone" aria-hidden="true">
+          <div className="media-phone-screen">
+            <p className="media-phone-kicker">Friday · May 16</p>
+            <h4 className="media-phone-title">Your digest</h4>
+            <p className="media-phone-lede">Three things to notice today.</p>
+            <ul className="media-phone-list">
+              <li>Built a solid prototype</li>
+              <li>Caught a tricky edge case</li>
+              <li>Read a chapter on spacing</li>
+            </ul>
+            <div className="media-phone-ai">AI reflection ready</div>
+          </div>
+        </div>
+      )}
+      {kind === "web" && (
+        <div className="media-web" aria-hidden="true">
+          <span /><span /><span />
+        </div>
+      )}
+    </div>
+  )
+}
+
+function FeaturedProject({ project }: { project: Project }) {
+  return (
+    <article className="project-featured">
+      <Reveal className="project-featured-media">
+        <ProjectMedia project={project} size="featured" />
+      </Reveal>
+      <Reveal className="project-featured-copy" delay={80}>
+        <p className="project-featured-eyebrow">{copy.projectsFeaturedEyebrow}</p>
+        <h3 className="project-featured-title">{project.name}</h3>
+        <p className="project-featured-outcome">{project.outcome}</p>
+        <p className="project-featured-desc">{project.description}</p>
+        <p className="project-featured-stack">{project.stack.join(" / ")}</p>
+        <div className="project-featured-actions">
           {project.github && (
-            <ExtLink href={project.github} className="project-link" label="GitHub" kind="github">
-              GitHub ↗
+            <ExtLink href={project.github} className="btn btn-fill" label="GitHub" kind="github">
+              View on GitHub
             </ExtLink>
           )}
           {project.live && (
@@ -344,50 +453,90 @@ function ProjectCard({ project, accent }: { project: Project; accent: string }) 
             </ExtLink>
           )}
         </div>
+      </Reveal>
+    </article>
+  )
+}
+
+function ProjectTile({ project, accent }: { project: Project; accent: string }) {
+  return (
+    <article className="project-tile" style={{ ["--card-accent" as string]: accent }}>
+      <div className="project-tile-body">
+        <div className="project-card-head">
+          <h3 className="project-card-title">{project.name}</h3>
+          {project.outcome.toLowerCase().includes("progress") ? (
+            <span className="project-status">{project.outcome}</span>
+          ) : (
+            <span className="project-kind">{project.kind}</span>
+          )}
+        </div>
+        <p className="project-tile-hook">{project.hook}</p>
+        <ProjectLinks project={project} />
       </div>
+      <ProjectMedia project={project} size="tile" />
     </article>
   )
 }
 
 function Projects({ dark }: { dark: boolean }) {
-  const gridRef = useRef<HTMLDivElement>(null)
-
-  useLayoutEffect(() => {
-    const grid = gridRef.current
-    if (!grid) return
-
-    const sync = () => {
-      const cards = [...grid.querySelectorAll<HTMLElement>(".project-card")]
-      if (cards.length === 0) return
-      cards.forEach((card) => {
-        card.style.minHeight = ""
-      })
-      const max = Math.max(...cards.map((card) => card.offsetHeight))
-      cards.forEach((card) => {
-        card.style.minHeight = `${max}px`
-      })
-    }
-
-    sync()
-    window.addEventListener("resize", sync)
-    document.fonts?.ready.then(sync).catch(() => {})
-    return () => window.removeEventListener("resize", sync)
-  }, [])
+  const featured = projectsByPlacement("featured")[0]
+  const tiles = projectsByPlacement("tile")
+  const archive = projectsByPlacement("archive")
 
   return (
     <section id="projects" className="site-section section-rule">
-      <div className="site-wrap">
+      <div className="site-wrap site-wrap-work">
         <Reveal>
           <h2 className="section-title">{voice(dark, copy.projectsTitle.light, copy.projectsTitle.dark)}</h2>
           <p className="section-intro">{voice(dark, copy.projectsIntro.light, copy.projectsIntro.dark)}</p>
         </Reveal>
-        <div className="project-grid reveal-stagger" ref={gridRef}>
-          {projects.map((project, i) => (
-            <Reveal key={project.name}>
-              <ProjectCard project={project} accent={paletteCycle[i % paletteCycle.length]} />
+
+        {featured && <FeaturedProject project={featured} />}
+
+        <Reveal className="project-support-head">
+          <p className="kicker">{copy.projectsSupportKicker}</p>
+          <h3 className="project-support-title">{copy.projectsSupportTitle}</h3>
+          <p className="project-support-intro">{copy.projectsSupportIntro}</p>
+        </Reveal>
+
+        <div className="project-tile-grid reveal-stagger">
+          {tiles.map((project, i) => (
+            <Reveal key={project.slug}>
+              <ProjectTile project={project} accent={paletteCycle[i % paletteCycle.length]} />
             </Reveal>
           ))}
         </div>
+
+        {archive.length > 0 && (
+          <Reveal className="project-archive">
+            <h3 className="kicker project-archive-label">{copy.projectsArchive}</h3>
+            <ul className="project-archive-list">
+              {archive.map((project) => (
+                <li key={project.slug} className="project-archive-item">
+                  <span className="project-archive-name">{project.name}</span>
+                  <span className="project-archive-sep" aria-hidden="true">·</span>
+                  <span className="project-archive-outcome">{project.outcome}</span>
+                  {project.github && (
+                    <>
+                      <span className="project-archive-sep" aria-hidden="true">·</span>
+                      <ExtLink href={project.github} className="project-archive-link" label="GitHub">
+                        GitHub ↗
+                      </ExtLink>
+                    </>
+                  )}
+                  {project.live && (
+                    <>
+                      <span className="project-archive-sep" aria-hidden="true">·</span>
+                      <ExtLink href={project.live} className="project-archive-link" label="Live site">
+                        {project.live.includes("devpost") ? "Devpost ↗" : "Live ↗"}
+                      </ExtLink>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        )}
       </div>
     </section>
   )
@@ -496,22 +645,28 @@ export function storedNight() {
 }
 
 function applyChrome(dark: boolean) {
-  const canvas = dark ? CANVAS.night : CANVAS.light
   const root = document.documentElement
   if (dark) root.setAttribute("data-dark", "true")
   else root.removeAttribute("data-dark")
-  root.style.backgroundColor = canvas
   root.style.colorScheme = dark ? "dark" : "light"
-  document.body.style.backgroundColor = canvas
+  root.style.backgroundColor = ""
+  document.body.style.backgroundColor = ""
   const mount = document.getElementById("root")
-  if (mount) mount.style.backgroundColor = canvas
-  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.remove())
-  const theme = document.createElement("meta")
-  theme.name = "theme-color"
-  theme.content = canvas
-  document.head.appendChild(theme)
+  if (mount) mount.style.backgroundColor = ""
   const colorScheme = document.querySelector('meta[name="color-scheme"]')
   if (colorScheme) colorScheme.setAttribute("content", dark ? "dark" : "light")
+
+  const paintThemeColor = () => {
+    const canvas = canvasToken()
+    if (!canvas) return
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.remove())
+    const theme = document.createElement("meta")
+    theme.name = "theme-color"
+    theme.content = canvas
+    document.head.appendChild(theme)
+  }
+  paintThemeColor()
+  requestAnimationFrame(paintThemeColor)
 }
 
 export default function App() {
@@ -545,6 +700,15 @@ export default function App() {
 
   return (
     <div className="site-root" {...(dark ? { "data-dark": "true" } : {})}>
+      {dark && (
+        <div className="night-sky" aria-hidden="true">
+          <div className="night-sky__nebula night-sky__nebula--sage" />
+          <div className="night-sky__nebula night-sky__nebula--rose" />
+          <div className="night-sky__veil" />
+          <div className="night-sky__stars" />
+          <div className="night-sky__grain" />
+        </div>
+      )}
       <a className="skip-link" href="#main" {...(menuOpen ? { inert: true } : {})}>
         Skip to content
       </a>

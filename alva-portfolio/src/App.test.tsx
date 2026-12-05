@@ -61,12 +61,33 @@ describe("App", () => {
     localStorage.removeItem(THEME_KEY)
     render(<App />)
 
-    expect(screen.getByRole("button", { name: "Switch to dark mode" })).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "Switch to after hours" })).toBeInTheDocument()
     expect(document.querySelector(".site-root")).not.toHaveAttribute("data-dark")
     await waitFor(() => {
       expect(document.documentElement).not.toHaveAttribute("data-dark")
       expect(localStorage.getItem(THEME_KEY)).toBe("light")
     })
+    expect(screen.getByText("SleekFlow · Hong Kong")).toBeInTheDocument()
+    expect(screen.getByText("I build software that’s useful in practice — and a little pretty.")).toBeInTheDocument()
+    expect(screen.queryByText(/Software engineer in Hong Kong/i)).not.toBeInTheDocument()
+  })
+
+  it("renders featured work, supporting tiles, and archive", () => {
+    render(<App />)
+    expect(screen.getByRole("heading", { name: "A Smarter Smart Contract IDE" })).toBeInTheDocument()
+    expect(screen.getByText(/\+67% security/i)).toBeInTheDocument()
+    expect(screen.getByRole("heading", { name: "Supporting Projects" })).toBeInTheDocument()
+    expect(screen.getByRole("heading", { name: "Task Coach" })).toBeInTheDocument()
+    expect(screen.getByRole("heading", { name: "Morrow" })).toBeInTheDocument()
+    expect(screen.getByText("Wilting Flowers")).toBeInTheDocument()
+    expect(
+      document.querySelector('a[href="https://alvasi.github.io/wilting-flower/"]'),
+    ).toBeTruthy()
+    expect(
+      document.querySelector('a[href="https://github.com/alvasi/wilting-flower"]'),
+    ).toBeTruthy()
+    expect(screen.getByText("MoodSwings")).toBeInTheDocument()
+    expect(screen.getByText("Task Manager")).toBeInTheDocument()
   })
 
   it("restores night only when that choice is stored", async () => {
@@ -80,3 +101,4 @@ describe("App", () => {
     })
   })
 })
+

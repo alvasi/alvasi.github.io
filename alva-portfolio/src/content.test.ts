@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { skills, voice } from "./content"
+import { projectsByPlacement, skills, voice } from "./content"
 
 describe("content", () => {
   it("returns the night string when dark", () => {
@@ -11,5 +11,19 @@ describe("content", () => {
     const langs = skills.filter((skill) => skill.cat === "lang").map((skill) => skill.name)
     expect(langs.indexOf("C++")).toBeGreaterThan(-1)
     expect(langs.indexOf("C++")).toBeLessThan(langs.indexOf("Java"))
+  })
+
+  it("places Remix as the featured project with tiles and archive", () => {
+    const featured = projectsByPlacement("featured")
+    const tiles = projectsByPlacement("tile")
+    const archive = projectsByPlacement("archive")
+    expect(featured).toHaveLength(1)
+    expect(featured[0]?.slug).toBe("remix-ide")
+    expect(tiles.map((project) => project.slug)).toEqual(["task-coach", "morrow"])
+    expect(archive.map((project) => project.slug)).toEqual([
+      "wilting-flowers",
+      "moodswings",
+      "task-manager",
+    ])
   })
 })

@@ -118,8 +118,11 @@ export function Aquarius() {
           )
         })}
       </svg>
-      <p className={`aquarius-sign${complete ? " is-on" : ""}`} aria-live="polite">
-        {complete ? copy.aquariusFact : "\u00a0"}
+      <p
+        className={`aquarius-sign${complete ? " is-on is-fact" : " is-on"}`}
+        aria-live="polite"
+      >
+        {complete ? copy.aquariusFact : copy.aquariusLabel}
       </p>
     </div>
   )
