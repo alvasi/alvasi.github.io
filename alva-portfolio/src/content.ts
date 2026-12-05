@@ -2,7 +2,12 @@ export function voice<T>(dark: boolean, light: T, night: T): T {
   return dark ? night : light
 }
 
-export const navItems = ["About", "Projects", "Resume", "Contact"] as const
+export const navItems = [
+  { label: "About", id: "about" },
+  { label: "Work", id: "work" },
+  { label: "Experience", id: "experience" },
+  { label: "Contact", id: "contact" },
+] as const
 
 export const links = {
   email: "mailto:wsalvas02@gmail.com",
@@ -27,7 +32,7 @@ export const copy = {
     dark: "Shipping product at SleekFlow. Side quests after dark.",
   },
   heroCta: { light: "See My Work", dark: "View the Work" },
-  aboutTitle: { light: "A Bit About Me", dark: "About" },
+  aboutTitle: { light: "About", dark: "About" },
   aboutP1: {
     light:
       "Started in medical biosciences (yes, I finished), wandered through management, then landed in computing.",
@@ -38,7 +43,7 @@ export const copy = {
     dark: "Outside work: nails, sushi, pilates, concerts, and games.",
   },
   skillsTitle: { light: "Skills & Tools", dark: "What I Use" },
-  projectsTitle: { light: "Selected Work", dark: "Selected Work" },
+  projectsTitle: { light: "Work", dark: "Work" },
   projectsIntro: {
     light: "A few things I’ve made — including ones that are still in progress.",
     dark: "A few things I’ve shipped — some are still iterating.",
@@ -49,15 +54,15 @@ export const copy = {
   projectsSupportIntro: "Smaller builds in the same practice.",
   projectsArchive: "Archive",
   projectsMore: "More",
-  resumeTitle: { light: "Resume", dark: "Experience" },
+  resumeTitle: { light: "Experience", dark: "Experience" },
   resumeIntro: {
     light: "Messaging SaaS, computer vision, and a bioinformatics lab.",
     dark: "Messaging SaaS, computer vision, bioinformatics.",
   },
   resumePdf: "Download PDF",
-  experienceHeading: "Experience",
+  experienceHeading: "Roles",
   educationHeading: "Education",
-  contactTitle: { light: "Contact Me", dark: "Get in Touch" },
+  contactTitle: { light: "Contact", dark: "Contact" },
   contactLede: {
     light: "Happy to talk about work or a project.",
     dark: "Work or a project — email is best. Sushi recommendations are welcome too :D",
@@ -86,22 +91,22 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: "A Smarter Smart Contract IDE",
-    slug: "remix-ide",
-    kind: "Solo",
+    name: "Morrow",
+    slug: "morrow",
+    kind: "Group",
     placement: "featured",
     priority: 1,
     description:
-      "Remix-style smart-contract IDE with integrated security analysis — static checks, risk scoring, and inline guidance for real workflows. MSc individual project (79%).",
-    hook: "Security-focused Remix plugin for AI-generated contracts.",
-    outcome: "+67% security vs baseline · under $0.003/run",
-    stack: ["TypeScript", "React", "Solidity"],
-    github: "https://github.com/alvasi/remix-contract-generator",
-    live: null,
+      "In progress. An iOS app that serves three curated digest articles each day, then uses AI conversations to prompt reflection and divert users away from endless scrolling.",
+    hook: "A daily digest to slow down and reflect.",
+    outcome: "In progress",
+    stack: ["Swift", "SwiftUI", "Python", "FastAPI"],
+    github: null,
+    live: "https://morrow-web-sable.vercel.app/",
     media: {
-      kind: "ide",
+      kind: "phone",
       src: null,
-      alt: "Smart-contract IDE with security analysis panel",
+      alt: "Morrow iOS daily digest screen",
     },
   },
   {
@@ -124,22 +129,22 @@ export const projects: Project[] = [
     },
   },
   {
-    name: "Morrow",
-    slug: "morrow",
-    kind: "Group",
+    name: "A Smarter Smart Contract IDE",
+    slug: "remix-ide",
+    kind: "Solo",
     placement: "tile",
     priority: 3,
     description:
-      "In progress. An iOS app that serves three curated digest articles each day, then uses AI conversations to prompt reflection and divert users away from endless scrolling.",
-    hook: "A daily digest to slow down and reflect.",
-    outcome: "In progress",
-    stack: ["Swift", "SwiftUI", "Python", "FastAPI"],
-    github: null,
-    live: "https://morrow-web-sable.vercel.app/",
+      "Remix-style smart-contract IDE with integrated security analysis — static checks, risk scoring, and inline guidance for real workflows. MSc individual project (79%).",
+    hook: "Security-focused Remix plugin for AI-generated contracts.",
+    outcome: "+67% security vs baseline · under $0.003/run",
+    stack: ["TypeScript", "React", "Solidity"],
+    github: "https://github.com/alvasi/remix-contract-generator",
+    live: null,
     media: {
-      kind: "phone",
+      kind: "ide",
       src: null,
-      alt: "Morrow iOS daily digest screen",
+      alt: "Smart-contract IDE with security analysis panel",
     },
   },
   {

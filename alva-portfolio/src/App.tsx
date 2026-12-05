@@ -201,14 +201,14 @@ function Nav({
         <div className="site-nav-inner">
           <span className="nav-brand">{voice(dark, copy.brand.light, copy.brand.dark)}</span>
           <div id="site-nav-menu" className={`site-nav-links${menuOpen ? " is-open" : ""}`}>
-            {navItems.map((label) => (
+            {navItems.map((item) => (
               <a
-                key={label}
-                href={`#${label.toLowerCase()}`}
+                key={item.id}
+                href={`#${item.id}`}
                 className="nav-link"
                 onClick={() => onMenuOpenChange(false)}
               >
-                {label}
+                {item.label}
               </a>
             ))}
           </div>
@@ -261,12 +261,12 @@ function Hero({ dark }: { dark: boolean }) {
             ) : (
               <>
                 <span className="hero-kicker">{copy.heroKickerLight}</span>
-                <em className="hero-name">{copy.heroName.light}</em>
+                <strong className="hero-name">{copy.heroName.light}</strong>
               </>
             )}
           </h1>
           <p className="hero-lede">{voice(dark, copy.heroLede.light, copy.heroLede.dark)}</p>
-          <a href="#projects" className="btn btn-fill">
+          <a href="#work" className="btn btn-fill">
             {voice(dark, copy.heroCta.light, copy.heroCta.dark)}
           </a>
         </div>
@@ -442,14 +442,19 @@ function FeaturedProject({ project }: { project: Project }) {
         <p className="project-featured-desc">{project.description}</p>
         <p className="project-featured-stack">{project.stack.join(" / ")}</p>
         <div className="project-featured-actions">
-          {project.github && (
-            <ExtLink href={project.github} className="btn btn-fill" label="GitHub" kind="github">
-              View on GitHub
+          {project.live && (
+            <ExtLink href={project.live} className="btn btn-fill" label="Live site" kind="live">
+              View live
             </ExtLink>
           )}
-          {project.live && (
-            <ExtLink href={project.live} className="project-link" label="Live site" kind="live">
-              Live ↗
+          {project.github && (
+            <ExtLink
+              href={project.github}
+              className={project.live ? "project-link" : "btn btn-fill"}
+              label="GitHub"
+              kind="github"
+            >
+              {project.live ? "GitHub ↗" : "View on GitHub"}
             </ExtLink>
           )}
         </div>
@@ -484,7 +489,7 @@ function Projects({ dark }: { dark: boolean }) {
   const archive = projectsByPlacement("archive")
 
   return (
-    <section id="projects" className="site-section section-rule">
+    <section id="work" className="site-section section-rule">
       <div className="site-wrap site-wrap-work">
         <Reveal>
           <h2 className="section-title">{voice(dark, copy.projectsTitle.light, copy.projectsTitle.dark)}</h2>
@@ -544,7 +549,7 @@ function Projects({ dark }: { dark: boolean }) {
 
 function Resume({ dark }: { dark: boolean }) {
   return (
-    <section id="resume" className="site-section site-section-muted section-rule">
+    <section id="experience" className="site-section site-section-muted section-rule">
       <div className="site-wrap">
         <Reveal className="section-intro resume-head">
           <div>

@@ -74,11 +74,17 @@ describe("App", () => {
 
   it("renders featured work, supporting tiles, and archive", () => {
     render(<App />)
-    expect(screen.getByRole("heading", { name: "A Smarter Smart Contract IDE" })).toBeInTheDocument()
-    expect(screen.getByText(/\+67% security/i)).toBeInTheDocument()
+    expect(screen.getByRole("heading", { name: "Morrow" })).toBeInTheDocument()
+    expect(screen.getByText("In progress")).toBeInTheDocument()
+    expect(
+      document.querySelector('a[href="https://morrow-web-sable.vercel.app/"]'),
+    ).toBeTruthy()
+    expect(screen.getByRole("heading", { name: "Work" })).toBeInTheDocument()
+    expect(screen.getByRole("link", { name: "Work" })).toHaveAttribute("href", "#work")
+    expect(screen.getByRole("link", { name: "Experience" })).toHaveAttribute("href", "#experience")
     expect(screen.getByRole("heading", { name: "Supporting Projects" })).toBeInTheDocument()
     expect(screen.getByRole("heading", { name: "Task Coach" })).toBeInTheDocument()
-    expect(screen.getByRole("heading", { name: "Morrow" })).toBeInTheDocument()
+    expect(screen.getByRole("heading", { name: "A Smarter Smart Contract IDE" })).toBeInTheDocument()
     expect(screen.getByText("Wilting Flowers")).toBeInTheDocument()
     expect(
       document.querySelector('a[href="https://alvasi.github.io/wilting-flower/"]'),
