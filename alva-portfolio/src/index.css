@@ -428,20 +428,12 @@ button {
 
 .nav-brand {
   margin-right: auto;
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 1.05rem;
-  letter-spacing: -0.02em;
-  color: var(--foreground);
-  transition: color 0.4s ease;
-  white-space: nowrap;
-}
-
-[data-dark="true"] .nav-brand {
   font-family: var(--font-display);
   font-weight: 500;
   font-size: 1.15rem;
-  letter-spacing: 0;
+  color: var(--foreground);
+  transition: color 0.4s ease;
+  white-space: nowrap;
 }
 
 .site-nav-links {
@@ -700,19 +692,16 @@ html[data-dark="true"] .hero-eyebrow {
 
 .hero-name {
   display: block;
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   font-style: normal;
   font-weight: 600;
   color: var(--foreground);
   font-size: clamp(3.25rem, 8.5vw, 6.25rem);
   line-height: 1.05;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
 }
 
 html[data-dark="true"] .hero-name {
-  font-family: var(--font-display);
-  font-style: normal;
-  font-weight: 600;
   color: var(--p-ink);
   font-size: clamp(3.5rem, 8vw, 6.5rem);
   line-height: 1.02;
