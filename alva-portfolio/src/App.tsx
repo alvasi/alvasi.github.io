@@ -261,7 +261,7 @@ function Hero({ dark }: { dark: boolean }) {
             ) : (
               <>
                 <span className="hero-kicker">{copy.heroKickerLight}</span>
-                <em className="hero-name">{copy.heroName.light}</em>
+                <strong className="hero-name">{copy.heroName.light}</strong>
               </>
             )}
           </h1>
