@@ -66,7 +66,7 @@ export const copy = {
 } as const
 
 export type ProjectKind = "Solo" | "Group"
-export type MediaKind = "ide" | "menubar" | "phone" | "web" | "orchard"
+export type MediaKind = "ide" | "menubar" | "phone" | "web"
 export type ProjectPlacement = "featured" | "tile" | "archive"
 
 export type Project = {
@@ -124,30 +124,11 @@ export const projects: Project[] = [
     },
   },
   {
-    name: "Wilting Flowers",
-    slug: "wilting-flowers",
-    kind: "Solo",
-    placement: "tile",
-    priority: 3,
-    description:
-      "Two-player hangman for friends. Each wrong guess drops an orchard flower; after six misses, the plant wilts. React UI on GitHub Pages with a FastAPI rooms backend.",
-    hook: "Hangman with friends — wrong guesses wilt the orchard.",
-    outcome: "Playable · Rooms API",
-    stack: ["TypeScript", "React", "FastAPI"],
-    github: "https://github.com/alvasi/wilting-flower",
-    live: "https://alvasi.github.io/wilting-flower/",
-    media: {
-      kind: "orchard",
-      src: null,
-      alt: "Wilting Flowers orchard with dropped petals",
-    },
-  },
-  {
     name: "Morrow",
     slug: "morrow",
     kind: "Group",
     placement: "tile",
-    priority: 4,
+    priority: 3,
     description:
       "In progress. An iOS app that serves three curated digest articles each day, then uses AI conversations to prompt reflection and divert users away from endless scrolling.",
     hook: "A daily digest to slow down and reflect.",
@@ -159,6 +140,25 @@ export const projects: Project[] = [
       kind: "phone",
       src: null,
       alt: "Morrow iOS daily digest screen",
+    },
+  },
+  {
+    name: "Wilting Flowers",
+    slug: "wilting-flowers",
+    kind: "Solo",
+    placement: "archive",
+    priority: 4,
+    description:
+      "Two-player hangman for friends. Each wrong guess drops an orchard flower; after six misses, the plant wilts. React UI on GitHub Pages with a FastAPI rooms backend.",
+    hook: "Hangman with friends — wrong guesses wilt the orchard.",
+    outcome: "Hangman · friends",
+    stack: ["TypeScript", "React", "FastAPI"],
+    github: "https://github.com/alvasi/wilting-flower",
+    live: "https://alvasi.github.io/wilting-flower/",
+    media: {
+      kind: "web",
+      src: null,
+      alt: "Wilting Flowers hangman game",
     },
   },
   {

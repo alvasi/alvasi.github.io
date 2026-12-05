@@ -940,23 +940,6 @@ html[data-dark="true"] .hero-name {
   margin-bottom: clamp(2.25rem, 5vw, 3.25rem);
 }
 
-@media (min-width: 901px) {
-  .project-tile-grid:has(> :nth-child(3):last-child) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .project-tile-grid:has(> :nth-child(3):last-child) .project-tile {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
-  }
-
-  .project-tile-grid:has(> :nth-child(3):last-child) .project-media-tile {
-    border-left: 0;
-    border-top: 1px solid var(--border);
-    min-height: 160px;
-  }
-}
-
 .project-tile-grid > .reveal {
   display: flex;
   flex-direction: column;
@@ -1591,80 +1574,6 @@ html:not([data-dark="true"]) .project-tile:hover {
 .media-web span:nth-child(1) { width: 40%; }
 .media-web span:nth-child(2) { width: 88%; height: 2rem; border-radius: 0.4rem; }
 .media-web span:nth-child(3) { width: 66%; }
-
-.media-orchard {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.75rem;
-  min-height: inherit;
-  padding: 1.15rem 1.1rem;
-  background: var(--media-panel);
-}
-
-.media-orchard-kicker {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--muted-foreground);
-}
-
-.media-orchard-word {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  color: var(--foreground);
-}
-
-.media-orchard-row {
-  display: flex;
-  align-items: flex-end;
-  gap: 0.45rem;
-  min-height: 2.6rem;
-}
-
-.media-orchard-row span {
-  width: 0.72rem;
-  height: 1.85rem;
-  border-radius: 999px 999px 2px 2px;
-  background: color-mix(in srgb, var(--p-1) 55%, var(--media-line));
-  position: relative;
-}
-
-.media-orchard-row span::before {
-  content: "";
-  position: absolute;
-  top: -0.35rem;
-  left: 50%;
-  width: 0.85rem;
-  height: 0.85rem;
-  border-radius: 50%;
-  transform: translateX(-50%);
-  background: color-mix(in srgb, var(--p-2) 55%, var(--p-1));
-}
-
-.media-orchard-row span.is-drop {
-  height: 0.85rem;
-  opacity: 0.45;
-  background: color-mix(in srgb, var(--p-coral) 40%, var(--media-line));
-}
-
-.media-orchard-row span.is-drop::before {
-  top: -0.55rem;
-  opacity: 0.7;
-  background: color-mix(in srgb, var(--p-coral) 70%, transparent);
-}
-
-.media-orchard-meta {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 0.68rem;
-  color: var(--muted-foreground);
-}
 
 .timeline-stack {
   display: flex;

@@ -19,11 +19,11 @@ describe("content", () => {
     const archive = projectsByPlacement("archive")
     expect(featured).toHaveLength(1)
     expect(featured[0]?.slug).toBe("remix-ide")
-    expect(tiles.map((project) => project.slug)).toEqual([
-      "task-coach",
+    expect(tiles.map((project) => project.slug)).toEqual(["task-coach", "morrow"])
+    expect(archive.map((project) => project.slug)).toEqual([
       "wilting-flowers",
-      "morrow",
+      "moodswings",
+      "task-manager",
     ])
-    expect(archive.map((project) => project.slug)).toEqual(["moodswings", "task-manager"])
   })
 })
