@@ -78,7 +78,14 @@ describe("App", () => {
     expect(screen.getByText(/\+67% security/i)).toBeInTheDocument()
     expect(screen.getByRole("heading", { name: "Supporting Projects" })).toBeInTheDocument()
     expect(screen.getByRole("heading", { name: "Task Coach" })).toBeInTheDocument()
+    expect(screen.getByRole("heading", { name: "Wilting Flowers" })).toBeInTheDocument()
     expect(screen.getByRole("heading", { name: "Morrow" })).toBeInTheDocument()
+    expect(
+      document.querySelector('a[href="https://alvasi.github.io/wilting-flower/"]'),
+    ).toBeTruthy()
+    expect(
+      document.querySelector('a[href="https://github.com/alvasi/wilting-flower"]'),
+    ).toBeTruthy()
     expect(screen.getByText("MoodSwings")).toBeInTheDocument()
     expect(screen.getByText("Task Manager")).toBeInTheDocument()
   })

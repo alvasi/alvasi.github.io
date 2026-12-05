@@ -66,7 +66,7 @@ export const copy = {
 } as const
 
 export type ProjectKind = "Solo" | "Group"
-export type MediaKind = "ide" | "menubar" | "phone" | "web"
+export type MediaKind = "ide" | "menubar" | "phone" | "web" | "orchard"
 export type ProjectPlacement = "featured" | "tile" | "archive"
 
 export type Project = {
@@ -124,11 +124,30 @@ export const projects: Project[] = [
     },
   },
   {
+    name: "Wilting Flowers",
+    slug: "wilting-flowers",
+    kind: "Solo",
+    placement: "tile",
+    priority: 3,
+    description:
+      "Two-player hangman for friends. Each wrong guess drops an orchard flower; after six misses, the plant wilts. React UI on GitHub Pages with a FastAPI rooms backend.",
+    hook: "Hangman with friends — wrong guesses wilt the orchard.",
+    outcome: "Playable · Rooms API",
+    stack: ["TypeScript", "React", "FastAPI"],
+    github: "https://github.com/alvasi/wilting-flower",
+    live: "https://alvasi.github.io/wilting-flower/",
+    media: {
+      kind: "orchard",
+      src: null,
+      alt: "Wilting Flowers orchard with dropped petals",
+    },
+  },
+  {
     name: "Morrow",
     slug: "morrow",
     kind: "Group",
     placement: "tile",
-    priority: 3,
+    priority: 4,
     description:
       "In progress. An iOS app that serves three curated digest articles each day, then uses AI conversations to prompt reflection and divert users away from endless scrolling.",
     hook: "A daily digest to slow down and reflect.",
@@ -147,7 +166,7 @@ export const projects: Project[] = [
     slug: "moodswings",
     kind: "Group",
     placement: "archive",
-    priority: 4,
+    priority: 5,
     description:
       "IC Hack 2024 Newcomers Runner-up. Recommends Spotify playlists from facial-expression mood detection and personal music preferences.",
     hook: "IC Hack 2024 Newcomers Runner-up.",
@@ -166,7 +185,7 @@ export const projects: Project[] = [
     slug: "task-manager",
     kind: "Solo",
     placement: "archive",
-    priority: 5,
+    priority: 6,
     description: "A full-stack task management app where users can create, update, and share tasks with others.",
     hook: "Full-stack tasks with sharing.",
     outcome: "React · Flask · PostgreSQL",

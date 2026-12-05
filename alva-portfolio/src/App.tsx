@@ -425,6 +425,21 @@ function ProjectMedia({ project, size = "tile" }: { project: Project; size?: "fe
           <span /><span /><span />
         </div>
       )}
+      {kind === "orchard" && (
+        <div className="media-orchard" aria-hidden="true">
+          <p className="media-orchard-kicker">Room · AB3K</p>
+          <p className="media-orchard-word">W _ L T _ N G</p>
+          <div className="media-orchard-row">
+            <span className="is-up" />
+            <span className="is-up" />
+            <span className="is-drop" />
+            <span className="is-up" />
+            <span className="is-drop" />
+            <span className="is-up" />
+          </div>
+          <p className="media-orchard-meta">2 misses · your turn</p>
+        </div>
+      )}
     </div>
   )
 }
